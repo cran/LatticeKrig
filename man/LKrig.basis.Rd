@@ -34,7 +34,7 @@
 \alias{LKFindSigma2VarianceWeights}
 
 \title{
-High level functions for generating and simulating a basis function,Gaussian Process. 
+High-level functions for generating and simulating a basis function Gaussian process. 
 }
 \description{
 These functions support the \code{LKrig} function.  Their main
@@ -43,7 +43,7 @@ support on a nested set of regular grids.  This series of grids forms
 a multi-resolution basis.  The Gaussian process model is an expansion
 in these basis functions where the basis coefficients follow a Markov
 random field model for each resolution level.  This family of
-functions generate the basis using sparse matrices, evaluate the
+functions generates the basis using sparse matrices, evaluate the
 covariance function of the process, and also simulate realizations of
 the process. \code{LKrig.cov.plot} is a useful function to get a quick
 plot of the covariance function implied by a LatticeKrig
@@ -66,24 +66,24 @@ LKFindSigma2VarianceWeights(x1, LKinfo)
 
 \arguments{
 
-\item{add.zero.rows}{If TRUE the conversion of the sparse matrix to
+\item{add.zero.rows}{If TRUE, the conversion of the sparse matrix to
 spam format will have at least one element in each row. If there are
-no elements explicitly given in \code{obj} then an element with value
+no elements explicitly given in \code{obj}, then an element with value
 zero is added. This technical detail is needed to accommodate the spam
 format for sparse matrices.}
 
 
-\item{C}{If passed the covariance matrix will be multiplied by this
+\item{C}{If passed, the covariance matrix will be multiplied by this
 vector or matrix.}
 
 \item{center}{The point in the spatial domain that is used to evaluate the
 covariance function. The evaluation is done on x and y transects
 through the spatial domain intersecting at \code{center} and finding
-the covariance with respect to this point. If NULL defaults to the
+the covariance with respect to this point. If NULL, defaults to the
 center of the spatial domain.}
 
 \item{choleskyMemory}{A list giving the memory requirements for 
-	a sparse cholesky decomposition. See \code{chol.spam} for details and
+	a sparse Cholesky decomposition. See \code{chol.spam} for details and
 	also \code{LKrig}. }
 	
 
@@ -91,10 +91,10 @@ center of the spatial domain.}
 describing a multi-resolution basis with a Markov random field used for
 the covariance of the basis coefficients. This list is created in
 \code{LKrig} or by \code{LKrigSetup} and returned in the output
-object.  (See section on returned Value below for this list's
+object.  (See the section on the returned value below for this list's
 description.)}
-\item{Level}{If NULL the entire basis is evaluated. If an integer just that level is evaluated.}
-\item{marginal}{If TRUE returns the marginal variance. Currently not
+\item{Level}{If NULL, the entire basis is evaluated. If an integer, just that level is evaluated.}
+\item{marginal}{If TRUE, returns the marginal variance. Currently not
 implemented!}
 
 \item{NP}{Number of points to evaluate the covariance function along
@@ -108,31 +108,31 @@ evaluation, columns index basis functions).}
 
 \item{raw}{Do not normalize the basis functions even if it is indicated in the LKinfo object.}
 
-\item{return.B}{ If TRUE B is returned instead of the precision matrix
+\item{return.B}{ If TRUE, B is returned instead of the precision matrix
 t(B)\%*\%B.}
 
 \item{Q}{A sparse (spam format) precision matrix.}
 
-\item{aRange}{Currently \code{aRange} is a place holder argument
+\item{aRange}{Currently \code{aRange} is a placeholder argument
     for future development where the correlation range can be specified. }
 
 \item{wX}{The wX matrix constructed in the \code{LKrig} function.}
 
-\item{x1}{A two column matrix of 2-dimension locations to evaluate
-basis functions or the first set of locations to evaluate the
-covariance function or the locations for the simulated process.  Rows
-index the different locations: to be precise \code{x1[i,1:2]} are the
+\item{x1}{A two-column matrix of 2-dimensional locations to evaluate
+basis functions, the first set of locations to evaluate the
+covariance function, or the locations for the simulated process.  Rows
+index the different locations: to be precise, \code{x1[i,1:2]} are the
 "x" and "y" coordinates for the \code{i} th location. }
 
-\item{x2}{Second set of locations to evaluate covariance function.}
+\item{x2}{Second set of locations to evaluate the covariance function.}
 
-\item{xlim}{Limits in x coordinate for evaluating the covariance
+\item{xlim}{Limits in the x coordinate for evaluating the covariance
 model. Default is the spatial domain.}
 
-\item{ylim}{Limits in y coordinate for evaluating the covariance
-model.Default is the spatial domain.}
+\item{ylim}{Limits in the y coordinate for evaluating the covariance
+model. Default is the spatial domain.}
 
-\item{verbose}{If TRUE intermediate steps and other debugging
+\item{verbose}{If TRUE, intermediate steps and other debugging
 information are printed.}
 
 } 
@@ -151,13 +151,13 @@ into a regular grid of center points. The same spacing \code{delta} is
 used in both directions.  The unnormalized basis functions are
 evaluated at locations \code{x1} by finding the pairwise, radial
 distances among \code{centers} and \code{x1}, scaling by
-\code{grid.info$delta * overlap} and then evaluating with the function
-name passed as \code{BasisFunction}. By default this is the 2-d
+\code{grid.info$delta * overlap}, and then evaluating with the function
+name passed as \code{BasisFunction}. By default, this is the 2-d
 Wendland covariance of order 2.  Perhaps the most important point
 about the \code{LKrig.basis} is that it is designed to return a matrix
 of all basis functions as a sequence of points. There is no need to
 have a function that evaluates basis functions individually.  In R
-code for a set of locations \code{x1} and a rectangular spatial domain
+code, for a set of locations \code{x1} and a rectangular spatial domain
 with ranges \code{xmin, xmax, ymin ,ymax}:
 
 \preformatted{
@@ -175,12 +175,12 @@ will be \code{nrow(x1)} rows in \code{PHI} as each basis function will be
 evaluated at each 2-d location.
 
 The basis functions are then normalized by scaling the basis functions
-at each location so that resulting marginal variance of the process is
+at each location so that the resulting marginal variance of the process is
 1. This is done to coax the covariance model closer to a stationary
 representation. It is easiest to express this normalization by pseudo
 R code:
 
-If \code{Q} is the precision matrix of the basis coefficients then 
+If \code{Q} is the precision matrix of the basis coefficients, then 
 in R/LatticeKrig code:
 \preformatted{
 Omega<-  solve(Q)
@@ -191,9 +191,9 @@ where \code{Omega} is the unnormalized covariance matrix of the basis
 function coefficients.
 
 Although correct, the code above is not an efficient algorithm to
-compute the unnormalized process variance.  First the normalization
+compute the unnormalized process variance.  First, the normalization
 can be done level by level rather than dealing with the entire
-multi-resolution process at once. Also it is important to work with the
+multi-resolution process at once. Also, it is important to work with the
 precision matrix rather than the covariance.  The function
 \code{LKrigNormalizeBasis} takes advantage of the sparsity of the
 precision matrix for the coefficients.
@@ -201,8 +201,8 @@ precision matrix for the coefficients.
 for an isotropic type model when
 a.wght is constant for a given level and takes advantage of the
 Kronecker structure on the precision matrix at each level. 
-\code{LKrigNormalizeBasisFFTInterpolate} is the fastest method, which provides 
-an accurate but approximate method for the normalization, which takes advantage 
+\code{LKrigNormalizeBasisFFTInterpolate} is the fastest method; it provides 
+an accurate but approximate normalization and takes advantage 
 of situations where the number of locations significantly exceeds the number of
 basis functions.
 
@@ -210,15 +210,15 @@ basis functions.
 The precision matrix for the basis coefficients at each resolution has
  the form \code{t(B)\%*\% B}. These matrices for the individual levels
  are assembled by \code{LKrig.precision} as the block diagonals of a
- larger precision matrix for the entire vector of coefficients. Note
+ larger precision matrix for the entire vector of coefficients. Note that
  these matrices are created in a sparse format.  The specific
  entries in B, the object created by \code{LKrig.MRF.precision}, are a
- first order Markov random field: without edge adjustments the
- diagonal elements have the value \code{a.wght} and the first order
+ first-order Markov random field: without edge adjustments the
+ diagonal elements have the value \code{a.wght} and the first-order
  neighbors have the value -1.
 
 Below we give more details on how the weights are determined.
-Following the notation in Lindgren and Rue a.wght= 4 + k2
+Following the notation in Lindgren and Rue, a.wght= 4 + k2
 with k2 greater than or equal to 0. Some schematics for filling
 in the B matrix are given below (values are weights for the SAR on the
 lattice with a period indicating zero weights).
@@ -234,17 +234,17 @@ lattice with a period indicating zero weights).
 Interior point        Left edge              Upper left corner
 }
 
-To adjust for edges and corner lattice points we take two strategies. 
-The first is add extra lattice points around the edges so the actual
+To adjust for edge and corner lattice points, we take two strategies. 
+The first is to add extra lattice points around the edges so the actual
 spatial domain has lattice points with the complete number of neighbors.
 The default for the LKRectangle geometry is to add a buffer of 5 points
-( \code{NC.buffer = 5} ) around the edges. In addition  the neighbor
-weights are inflated sum to a fixed value. For example in the case of
+( \code{NC.buffer = 5} ) around the edges. In addition, the neighbor
+weights are inflated to sum to a fixed value. For example, in the case of
 LKRectangle and following the schematic above we want the neighbor weights
 to sum to -4. Thus "e" for the middle figure will be set to -4/3 and for
 the right figure
 -2. Empirically these adjustments were found to improve how a.wght
-parameters chosen close to 4 could generate long range spatial correlations
+parameters chosen close to 4 could generate long-range spatial correlations
 in the lattice coefficients. Note that these simple boundary adjustments
 happen to the buffer points and so are less likely to introduce artifacts
 into the spatial domain. 
@@ -260,49 +260,49 @@ contains the list passed as \code{LKinfo}. Usually this value is in
 spam sparse matrix format.
 
 
-\strong{LKrig.precision:} For \code{return.B ==FALSE} a sparse, square
+\strong{LKrig.precision:} For \code{return.B ==FALSE}, a sparse, square
 matrix with dimensions of the number of basis functions. For
-\code{return.B == TRUE} the "B" SAR matrix is returned. This is useful
+\code{return.B == TRUE}, the "B" SAR matrix is returned. This is useful
 for checking this function.
 
 
-\strong{LKrig.cov:} If \code{C=NA} a cross covariance matrix
+\strong{LKrig.cov:} If \code{C=NA}, a cross covariance matrix
 with dimensions \code{nrow(x1)} and \code{nrow(x2)} is used. If \code{C} is
-passed the result of multiplying the cross covariance matrix times
+passed, the result of multiplying the cross covariance matrix times
 \code{C} is used.
 
 \strong{LKrigMarginalVariance:} Gives the marginal variance of the
 LatticeKrig process at each level and at the locations in \code{x1}. Returned value is a matrix with
-\code{nlevel} columns indexing the levels and the number of rows equal to  \code{nrow(x1)}. 
-If  \code{varLevels} is a row of this matrix then  sum( varLevels* LKinfo$alpha) is the marginal variance
-for the full process when the different levels are weighted by alpha. This is weighted sum is the marginal
-variance returned by \code{LKrig.cov} and \code{ marginal=TRUE} ( Also assuming that \code{LKinfo$sigma2.object}
-is NULL, which it usually is.) . 
+\code{nlevel} columns indexing the levels and the number of rows equal to \code{nrow(x1)}. 
+If \code{varLevels} is a row of this matrix, then sum( varLevels* LKinfo$alpha) is the marginal variance
+for the full process when the different levels are weighted by alpha. This weighted sum is the marginal
+variance returned by \code{LKrig.cov} with \code{ marginal=TRUE} (also assuming that \code{LKinfo$sigma2.object}
+is NULL, which it usually is). 
 
-\strong{LKFindSigma2VarianceWeights} Return either the marginal variance of the process as a scalar or the variance at arbitrary locations \code{x1}. This second role is part of a nonstationary specification of the model where the process marginal variance can vary over space.
+\strong{LKFindSigma2VarianceWeights:} Returns either the marginal variance of the process as a scalar or the variance at arbitrary locations \code{x1}. This second role is part of a nonstationary specification of the model where the process marginal variance can vary over space.
 
 \strong{LKrig.sim:} A matrix with dimensions of \code{nrow(x1)} by
-\code{M}. Each column are vectors of simulated values at the locations
+\code{M}. Each column is a vector of simulated values at the locations
 \code{x1}.
 
 \strong{LKrig.cov.plot:} Evaluates the covariance specified in the list
-LKinfo with respect to the point \code{center} along a transects in
-the x and y directions intersecting this point.  Note the rectangular
+LKinfo with respect to the point \code{center} along transects in
+the x and y directions intersecting this point.  Note that the rectangular
 extent of the spatial domain is part of the grid information in
 LKinfo.  Returns components \code{u}, \code{d} and \code{cov}. Each of
-these are two column matrices with the first column being results in
-the x direction and second column in the y direction. \code{d} are the
+these is a two-column matrix with the first column being results in
+the x direction and the second column in the y direction. \code{d} are the
 distances of the points from the center and \code{u} are the actual x
 or y spatial coordinates. \code{cov} are the values of the covariance
-function. If normalize is TRUE these will in fact be the correlation
-functions.  To plot the returned list use
+function. If normalize is TRUE, these will in fact be the correlation
+functions.  To plot the returned list, use:
 \preformatted{
  out<- LKrig.cov.plot(LKinfo)
  matplot( out$d, out$cov, type="l")
 }
 
 \strong{LKrig.quadraticform:} Returns a vector that is
- \code{diag(t(PHI)\%*\% solve(Q) \%*\% PHI))} closely related to the marginal
+ \code{diag(t(PHI)\%*\% solve(Q) \%*\% PHI))}, closely related to the marginal
  variance of the process.
 
 \strong{LKrigNormalizeBasis},
@@ -312,8 +312,8 @@ corresponding to the unnormalized process at the locations.
 
 
 \strong{LKrig.spind2spam:} This converts a matrix in spind sparse format to spam sparse format. Although useful for checking, LatticeKrig now uses the
-the \code{spam} function directly to do the conversion. 
-If obj is a list in spind format then the 
+\code{spam} function directly to do the conversion. 
+If obj is a list in spind format, then 
 
 \code{ obj2<- LKrig.spind2spam(obj)} 
 

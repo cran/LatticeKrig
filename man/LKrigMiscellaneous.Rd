@@ -36,10 +36,10 @@
 \alias{convertIndexArray}
 
 \title{
-Miscellaneous internal functions for LatticeKrig package. 
+Miscellaneous internal functions for the LatticeKrig package. 
 }
 \description{
-Some utility functions used internally by higher level \code{LKrig}
+Some utility functions used internally by higher-level \code{LKrig}
 functions. Currently these are simple functions that perform shifts of
 a matrix and operations on indices for multidimensional arrays.
 }
@@ -64,30 +64,30 @@ grid2Index(I, grid)
 
 \item{A}{A matrix.}
 
-\item{byrow}{If TRUE matrices will be repeated row by row. If FALSE
+\item{byrow}{If TRUE, matrices will be repeated row by row. If FALSE
 this will be done column by column.}
 
 \item{B}{Another matrix.}
-\item{grid}{A vector giving the size of each dimension of array.}
+\item{grid}{A vector giving the size of each dimension of the array.}
 
 \item{I}{A matrix of multidimensional indices where each row
-	identifies an element of the array. e.g. If I[1,] == c( 3,4,2)
-	this refers to  A[3,4,2] }
+	identifies an element of the array. E.g., if I[1,] == c( 3,4,2),
+	this refers to A[3,4,2]. }
 
 \item{Mlist}{A list where each component is a matrix.}
 
-\item{nGrid}{ A array giving number of elements in each dimension.}
+\item{nGrid}{ An array giving the number of elements in each dimension.}
 
 \item{nPad}{An array with the number of padding indices in each dimension.}
 
-\item{periodic}{  A vector of  logicals columns.TRUE indicates an index where
+\item{periodic}{  A vector of logicals. TRUE indicates an index where
 the shift will be periodic --
 entries shifted beyond the dimensions will be wrapped to the other
-side. e.g. for the matrix version c(FALSE, TRUE) indicates the 
+side. E.g., for the matrix version, c(FALSE, TRUE) indicates that the 
 columns of the matrix will be shifted in a periodic way but not the 
 rows. 
 	}
-\item{shift}{A integer vector that gives the shifts for each dimension of the
+\item{shift}{An integer vector that gives the shifts for each dimension of the
 	array.}
 \item{shift.row}{An integer that specifies the number of positions
  that the rows of the matrix are shifted.}
@@ -103,20 +103,20 @@ These functions are used to create the nearest neighbor indices for
 the precision matrices.
 
 \strong{Expand related:}
-These functions are useful for creating a sets of covariance parameters that 
-follow a factorial pattern. For example repeating the rows of the "alpha" 
+These functions are useful for creating sets of covariance parameters that 
+follow a factorial pattern. For example, repeating the rows of the "alpha" 
 parameters
 as the "a.wght" parameters are varied. \code{expandMList} is particularly 
 useful for creating
 a factorial design of parameters to pass to LKrig.MLE for searching the likelihood.
 
 \strong{Index related:}
-The function \code{convertIndexPeriodic} converts a  single index for a 
-multidimensional array, into an index that reflects wrapping into a smaller 
+The function \code{convertIndexPeriodic} converts a single index for a 
+multidimensional array into an index that reflects wrapping into a smaller 
 grid to reflect the padding. 
 This is used in the \code{LKDistGrid} function to handle distances when the 
 grid has periodic dimensions. The other two functions are used for checking
-and debugging of going back and
+and debugging when going back and
 forth between the multidimensional and single indexes.  
 
 }
@@ -151,7 +151,7 @@ LKrig.rowshift.periodic( A, 2)
 }
 
 \strong{Expand:}
-\code{ExpandMList} Returns a list of matrices where the original matrices are 
+\code{expandMList} returns a list of matrices where the original matrices are 
 repeated so that
 combinations of rows are represented. The example below illustrates.  
 \code{byrow=FALSE} does the repetition

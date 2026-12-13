@@ -9,10 +9,9 @@ options( echo=FALSE)
 ##########################################
   test.for.zero.flag<- 1
   data( ozone2)
-  x<-ozone2$lon.lat
   y<- ozone2$y[16,]
   good <-  !is.na( y)
-  x<- x[good,]
+  x<- (ozone2$lon.lat)[good,]
   y<- y[good]
   # tiny example to run fast
   x<- x[1:15,]
@@ -103,13 +102,12 @@ options( echo=FALSE)
   a.wght<-  list(5,5,10)
   lnDet<- function(A){
   sum( log( eigen( A, symmetric=TRUE)$values))}
-
   data( ozone2)
-  x<-ozone2$lon.lat
-  y<- ozone2$y[,16]
+  y<- ozone2$y[16,]
   good <-  !is.na( y)
-  x<- x[good,]
+  x<- (ozone2$lon.lat)[good,]
   y<- y[good]
+  # tiny example to run fast
   x<- x[1:6,]
   y<- y[1:6]
 #x<- transformx(x, "range")
@@ -178,11 +176,14 @@ test.for.zero(  lnDet( B3) - lnDet(Q) - sum( log( weights))  + (N-N2)*log(lambda
 # now check these formulas as implemented in LatticeKrig
  rm( obj) # remove previous objects
  data( ozone2)
-  x<-ozone2$lon.lat[1:10,]
-  y<- ozone2$y[16,1:10]
-  good <-  !is.na( y)
-  x<- x[good,]
-  y<- y[good]
+ y<- ozone2$y[16,]
+ good <-  !is.na( y)
+ x<- (ozone2$lon.lat)[good,]
+ y<- y[good]
+ # tiny example to run fast
+ x<- x[1:10,]
+ y<- y[1:10]
+ 
 #x<- transformx(x, "range")
   N<- length( y)
   lambda <- .8
@@ -202,10 +203,9 @@ test.for.zero(  lnDet( B3) - lnDet(Q) - sum( log( weights))  + (N-N2)*log(lambda
 # recopy data to make reading easier
   rm( obj, obj0) # remove previous objects
   data( ozone2)
-  x<-ozone2$lon.lat
   y<- ozone2$y[16,]
   good <-  !is.na( y)
-  x<- x[good,]
+  x<- (ozone2$lon.lat)[good,]
   y<- y[good]
 #x<- transformx(x, "range")
   N<- length( y)
@@ -243,7 +243,7 @@ test.for.zero(  lnDet( B3) - lnDet(Q) - sum( log( weights))  + (N-N2)*log(lambda
  test.for.zero( obj$rho.MLE, obj0$summary["sigma2"])
  test.for.zero( obj$lnDetCov, obj0$lnDetCov)
 ############# tests using reuse Mc options
- data( ozone2)
+data( ozone2)
   x<-ozone2$lon.lat[1:20,]
   y<- ozone2$y[16,1:20]
   good <-  !is.na( y)

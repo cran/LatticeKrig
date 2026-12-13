@@ -35,7 +35,7 @@
 \title{Method that creates the spatial autoregressive (SAR) matrix. 
 	%%  ~~function to do ... ~~
 }
-\description{Using the information in LKinfo create the SAR matrix 
+\description{Using the information in LKinfo, create the SAR matrix 
 	for a given level of the multi-resolution.
 %%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
@@ -61,7 +61,7 @@ LKrigSAR(object, ...)
 }
 }
 \details{
-	The model for the Gaussian Markov Random field, c, at a given level
+	The model for the Gaussian Markov random field, c, at a given level
 	is  
 	
 	B c  =  e,
@@ -82,7 +82,7 @@ LKrigSAR(object, ...)
 	A matrix in the sparse matrix format, \code{spind}, with dimensions given by
 	the 
 	number of lattice points at \code{Level}.
-		Because this construction is geometry dependent the default version of
+		Because this construction is geometry-dependent, the default version of
 	this method just returns an error message.
 }
 

@@ -34,18 +34,18 @@
 \alias{LKrigLatticeCenters.LKCylinder}
 \alias{LKrigLatticeCenters.LKSphere}
 %- Also NEED an '\alias' for EACH other topic documented here.
-\title{Methods to report the locations  or scales associated with the lattice 
+\title{Methods to report the locations or scales associated with the lattice 
 points.
 %%  ~~function to do ... ~~
 }
-\description{These method takes the lattice information for a particular 
+\description{These methods take the lattice information for a particular 
 geometry 
 	from an LKinfo object and finds the locations or scales at each lattice 
-	points.
+	point.
 	 These locations are the 
-	"nodes" or centers of the basis functions. The "scales" scales that distance 
+	"nodes" or centers of the basis functions. The "scales" scale the distance 
 	function when the 
-	basis functions are evaluated and combine the spacing of lattice and the 
+	basis functions are evaluated and combine the spacing of the lattice and the 
 	specified overlap. 
 %%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
@@ -72,14 +72,14 @@ LKrigLatticeScales(object, ...)
 \item{Level}{
 The multi-resolution level.
 }
-\item{physicalCoordinates}{If TRUE the centers are returned in the 
+\item{physicalCoordinates}{If TRUE, the centers are returned in the 
 untransformed scale. See the explanation of the 
 \code{V} matrix in LKrigSetup. This is useful to relate the lattice points to 
 other physical components of the problem. 
 
-For example with the LKRing geometry 
-representing the equatorial slice of the solar atmosphere one observes a line of 
-sight integral through the domain. This integral is obvious found with respect 
+For example, with the LKRing geometry 
+representing the equatorial slice of the solar atmosphere, one observes a line of 
+sight integral through the domain. This integral is obviously found with respect 
 to the physical coordinates and not the lattice points. 
 }
 
@@ -89,30 +89,29 @@ to the physical coordinates and not the lattice points.
 }
 }
 \details{
-	This method is of course geometry dependent and the default version just
+	This method is of course geometry-dependent, and the default version just
 	gives an error warning that a version based on the geometry is required. 
-	Typically generating these lattice points from the information in LKinfo
+	Typically, generating these lattice points from the information in LKinfo
 	should be easy as the grid points are already determined. 
 	
-	The scales reported are in the simplest form  delta*overlap where delta is a 
+	The scales reported are in the simplest form delta*overlap, where delta is a 
 	vector of the lattice spacings and overlap (default is 2.5) is the amount of 
-	overlap between basis functions. 
+	overlap between basis functions. Note this should be 2.0 for cuboc splines.
 	
-	See the source for the function \code{\link{LKrig.basis}}  how each of 
+	See the source for the function \code{\link{LKrig.basis}} to see how each of 
 	these is used to evaluate the basis functions. 
-	
 	
 %%  ~~ If necessary, more details than the description above ~~
 }
 \value{
 \strong{Centers} A matrix where the rows index the points and columns index 
 dimension. 
-In the case of the LKRectangle geometry attribute is added to indicate the
-grid points used to generate the lattice.  For LKSphere the centers are in 
+In the case of the LKRectangle geometry, an attribute is added to indicate the
+grid points used to generate the lattice.  For LKSphere, the centers are in 
 lon/lat degrees.
 ( Use \code{directionCosines} to convert to 3-d coordinates from lon/lat.)
 
-\strong{Scales} The default method returns the vector  \code{delta*offset} with
+\strong{Scales} The default method returns the vector \code{delta*overlap} with
 length being the
 number of multi-resolution levels. 
 }

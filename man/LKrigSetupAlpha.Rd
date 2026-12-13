@@ -30,7 +30,7 @@
 \alias{LKrigSetupAlpha.LKBox}
 \alias{LKFindAlphaVarianceWeights}
 %- Also NEED an '\alias' for EACH other topic documented here.
-\title{Creates the alpha parameter list in LatticeKrig covariance.
+\title{Creates the alpha parameter list in the LatticeKrig covariance.
 %%  ~~function to do ... ~~
 }
 \description{This function is called by \code{LKrigSetup} and
@@ -47,7 +47,7 @@ LKFindAlphaVarianceWeights(x1, LKinfo, level)
 }
 %- maybe also 'usage' for other objects documented here.
 \arguments{
- \item{x1}{Locations to evaluate the  alpha weights.}
+ \item{x1}{Locations to evaluate the alpha weights.}
  \item{LKinfo}{ An LKinfo object that is usually created by \link{LKrigSetup}.
  }
  \item{level}{Level of the multiresolution.}
@@ -58,14 +58,14 @@ LKFindAlphaVarianceWeights(x1, LKinfo, level)
 }
 
   \item{\dots}{
-  	Any additional arguments to this method
+  	Any additional arguments to this method.
 %%     ~~Describe \code{\dots} here~~
 }
 }
 \details{
 	The main function of this method is to fill in the sequence of alpha values
 	for a parametric model and convert those values to a list instead of a vector.
-	In the case that the scalar \code{nu} is supplied it 	is used to create the
+	In the case that the scalar \code{nu} is supplied, it is used to create the
 	list according to:
 \preformatted{	
 	alpha <- 2**(-2 * (1:nlevel) * nu)
@@ -76,8 +76,8 @@ LKFindAlphaVarianceWeights(x1, LKinfo, level)
 	%%  ~~ If necessary, more details than the description above ~~
 }
 \value{
-A list with \code{nlevel} components each  representing the alpha values
-at that level. In the simplest case a vector of alpha values is converted to 
+A list with \code{nlevel} components, each representing the alpha values
+at that level. In the simplest case, a vector of alpha values is converted to 
 a list.  
 \preformatted{
   LKinfo<- LKrigSetup( x, alpha=c( 1,.2,.01),
@@ -91,8 +91,8 @@ a list.
 [1] 0.01
 }
 
-The lower level function \code{LKFindAlphaVarianceWeights}
-is used to supply weights as in the default model but also evaluate the weights
+The lower-level function \code{LKFindAlphaVarianceWeights}
+is used to supply weights as in the default model but also to evaluate the weights
 at arbitrary locations. This second role is part of specifying a nonstationary
 model where the weights vary over the spatial domain. 
 

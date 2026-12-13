@@ -28,16 +28,16 @@
 \alias{LKrig.sim.conditional}
 \alias{simConditionalDraw}
 \title{
-Functions for simulating a multi resolution process following the
-Lattice Krig covariance model.
+Functions for simulating a multi-resolution process following the
+LatticeKrig covariance model.
 
 }
 \description{
 The fields are Gaussian and can be either simulated unconditionally or
-conditional on the field values and a set of irregular locations.  }
+conditional on the field values at a set of irregular locations.  }
 
 \usage{
-LKrig.sim(x1, LKinfo, M = 1, just.coefficients = FALSE, timing = FALSE)
+LKrig.sim(x1, LKinfo, M = 1, just.coefficients = FALSE )
 
 LKrig.sim.conditional( LKrigObj, M=1, x.grid= NULL, grid.list=NULL,
                            nx=80, ny=80,...,Z.grid=NULL, seed=42, verbose=FALSE)
@@ -51,53 +51,52 @@ simConditionalDraw(index = 1, LKrigObj, ghat, x.grid, Z.grid, PHIGrid,
 \item{grid.list}{Specifies a grid of spatial locations using the
 \code{grid.list} format ( help(grid.list)). These are the locations
 used to evaluate the fields generated from conditional simulation. The
-default is to generate an 80X80 grid based on range of the
-observations.}  \item{just.coefficients}{If TRUE just simulates the
-coefficients from the Markov Random field.}
+default is to generate an 80X80 grid based on the range of the
+observations.}  \item{just.coefficients}{If TRUE, just simulates the
+coefficients from the Markov random field.}
 
 
 \item{LKinfo}{A list with components that give the information
 describing a multi-resolution basis with a Markov random field used for
 the covariance of the basis coefficients. This list is created in
-\code{LKrig} and is returned as part of the output object or in a more
-hands on manner directly using \code{LKrigSetup} (See section on
+\code{LKrig} and is returned as part of the output object or, in a more
+hands-on manner, directly using \code{LKrigSetup}. (See the section on the
 returned value below for this list's description.)}
 
-\item{LKrigObj}{An \code{LKrig} object, i.e. the output list returned by
+\item{LKrigObj}{An \code{LKrig} object, i.e., the output list returned by
 \code{LKrig}.}
 
 
 \item{M}{Number of independent simulated fields.}
 
-\item{nx}{Number of grid points in x coordinate for output grid.}
+\item{nx}{Number of grid points in the x coordinate for the output grid.}
 
-\item{ny}{Number of grid points in y coordinate for output grid.}
+\item{ny}{Number of grid points in the y coordinate for the output grid.}
 
 
-\item{seed}{Seed to set random number generator.}
+\item{seed}{Seed to set the random number generator.}
 
-\item{timing}{If true prints out intermedaite timing information for development.}
 
-\item{x1}{ A two column matrix of 2-dimension locations to evaluate
-basis functions or the first set of locations to evaluate the
-covariance function or the locations for the simulated process.  Rows
-index the different locations: to be precise \code{x1[i,1:2]} are the
+\item{x1}{ A two-column matrix of 2-dimensional locations to evaluate
+basis functions, the first set of locations to evaluate the
+covariance function, or the locations for the simulated process.  Rows
+index the different locations: to be precise, \code{x1[i,1:2]} are the
 "x" and "y" coordinates for the \code{i} th location. }
 
 \item{x.grid}{Locations to evaluate conditional fields. This is in the
-form of a two column matrix where each row is a spatial location.}
+form of a two-column matrix where each row is a spatial location.}
 	
 \item{Z.grid}{The covariates that are associated with the x.grid
 values. This is useful for conditional simulation where the fields are
 evaluated at x.grid locations and using covariate values
-Z.grid. Z.grid is matrix with columns indexing the different
+Z.grid. Z.grid is a matrix with columns indexing the different
 covariates and rows indexed by the x.grid locations.}
 
 \item{\dots}{Arguments to be passed to the LKrig function to specify
 the spatial estimate. These are components in addition to what is in
 the LKinfo list returned by LKrig.}
 
-\item{verbose}{If TRUE prints out debugging information.}
+\item{verbose}{If TRUE, prints out debugging information.}
 
 \item{ghat}{The predicted surface at the grid.}
 
@@ -117,33 +116,33 @@ evaluate the field at arbitrary points. Currently, there is no
 provision to exploit the case when one wants to simulate the field on
 a regular grid. The conditional distribution is a draw from the
 multivariate normal for the random fields conditioned on the
-observations and also conditioned on covariance model and covariance
-parameters. If the nugget/measurement error variance is zero then any
+observations and also conditioned on the covariance model and covariance
+parameters. If the nugget/measurement error variance is zero, then any
 draw from the conditional distribution will be equal to the
-observations at the observation locations. In the past conditional
-simulation was known to be notoriously compute intensive, but the major
-numerical problems are finessed here by exploiting sparsity of the
+observations at the observation locations. In the past, conditional
+simulation was known to be notoriously compute-intensive, but the major
+numerical problems are finessed here by exploiting the sparsity of the
 coefficient precision matrix.
  
 The conditional field is found using a simple trick based on the
 linear statistics for the multivariate normal. One generates an
 unconditional field that includes the field values at the
-observations.  From this realization one forms a synthetic data set
+observations.  From this realization, one forms a synthetic data set
 and uses LKrig to predict the remaining field based on the synthetic
 observations. The difference between the predicted field and the
-realization (i.e. the true field) is a draw from the conditional
+realization (i.e., the true field) is a draw from the conditional
 distribution with the right covariance matrix. Adding the conditional
-mean to this result one obtains a draw from the full conditional
+mean to this result, one obtains a draw from the full conditional
 distribution.  This algorithm can also be interpreted as a variant on
 the bootstrap to determine the estimator uncertainty. The fixed part
 of the model is also handled correctly in this algorithm.  See the
 commented source for \code{LKrig.sim.conditional} for the details of
 this algorithm.
 
-\strong{simConditionalDraw} is low level function that is called to generate each
-ensemble member i.e. each draw from the conditional distribution. The large number of 
+\strong{simConditionalDraw} is a low-level function that is called to generate each
+ensemble member, i.e., each draw from the conditional distribution. The large number of 
 arguments is to avoid recomputing many common elements during the loop in generating these
-draws. In particular passing the  basis function matrices avoid having to recompute the 
+draws. In particular, passing the basis function matrices avoids having to recompute the 
 normalization at each step, often an intensive computation for a large grid. 
 
 
@@ -154,7 +153,7 @@ normalization at each step, often an intensive computation for a large grid.
 \strong{LKrig.sim:} A matrix with dimensions of \code{nrow(x1)} by
   \code{M} of simulated values at the locations \code{x1}.
 
-\strong{LKrig.sim.conditional:} A list with the components. \describe{
+\strong{LKrig.sim.conditional:} A list with components: \describe{
 \item{xgrid}{The locations where the simulated field(s) are
 evaluated.}
 

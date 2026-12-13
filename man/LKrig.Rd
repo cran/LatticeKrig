@@ -40,7 +40,7 @@ multi-resolution basis and a lattice model for the basis coefficients.
 uses a compactly supported covariance to create a regular set of basis
 functions on a grid. The coefficients of these basis functions are
 modeled as a Gaussian Markov random field (GMRF). Although the
-precision matrix of the GMRF will be sparse the model can still
+precision matrix of the GMRF will be sparse, the model can still
 exhibit longer ranges of spatial dependence. The multi-resolution
 feature of this model allows for the approximation of a wide variety
 of standard covariance functions. There are also some simple extensions where this
@@ -77,94 +77,94 @@ createLKrigObject(x, y, weights = NULL, Z, X, U, LKinfo,
 }
 \arguments{
  
-  \item{x}{Spatial locations of observations. Or the \code{LKrig}
+  \item{x}{Spatial locations of observations, or the \code{LKrig}
   object for printing. }
  
   \item{y}{Spatial observations.}
  
   \item{weights}{A vector that is proportional to the reciprocal
-  variances of the errors. I.e. errors are assumed to be uncorrelated
+  variances of the errors. I.e., errors are assumed to be uncorrelated
   with variances tau^2/weights. }
 
-  \item{Z}{Linear covariates to be included in fixed part of the model
-  that are distinct from the default first order polynomial in
-  \code{x} (i.e. the spatial drift).}
+  \item{Z}{Linear covariates to be included in the fixed part of the model
+  that are distinct from the default first-order polynomial in
+  \code{x} (i.e., the spatial drift).}
 
 
 	
-\item{chull.mask}{An additional constraint for evaluating predictions see
+\item{chull.mask}{An additional constraint for evaluating predictions; see
 \code{help(in.poly)}. Usually this is not needed.  }
 
-\item{collapseFixedEffect}{If FALSE the fixed part of the model is found separately for each replicated data set. If TRUE the estimate is polled across replicates.This is largely a modeling decision whether variation among the replicate fields is due to the spatial component or also include variation in the fixed effects across replicates -- guess they are not really fixed then!}
+\item{collapseFixedEffect}{If FALSE, the fixed part of the model is found separately for each replicated data set. If TRUE, the estimate is pooled across replicates. This is largely a modeling decision about whether variation among the replicate fields is due to the spatial component or also includes variation in the fixed effects across replicates -- guess they are not really fixed then!}
      
 \item{digits}{Number of digits in printed output.}
    
-\item{drop.Z}{If true the fixed part will only be evaluated at the
+\item{drop.Z}{If TRUE, the fixed part will only be evaluated at the
 spatial drift polynomial part of the fixed model. The contribution
 from the other, Z, covariates in the fixed component will be omitted.}
  
-\item{extrap}{If TRUE will extrapolate predictions beyond convex hull of locations.}
-\item{getVarNames}{If TRUE the name of the pasted object for x, Z or U will be used in the column names for the fixed model coefficients. This should be set to FALSE when  \code{LKrig} is called from the \code{do.call } function because the name of the original matrices are not preserved.}
+\item{extrap}{If TRUE, will extrapolate predictions beyond the convex hull of locations.}
+\item{getVarNames}{If TRUE, the name of the passed object for x, Z, or U will be used in the column names for the fixed model coefficients. This should be set to FALSE when \code{LKrig} is called from the \code{do.call } function because the names of the original matrices are not preserved.}
 
 \item{grid.list}{ A list with components x and y specifying the grid ( see \code{help( grid.list)} ). }
 
 \item{iseed}{Random seed used in the Monte Carlo technique for
   approximating the effective degrees of freedom (trace of the
   smoothing matrix). If NA, no seed is set. }
-  \item{just.fixed}{If TRUE just the fixed part of the model is evaluated.}
+  \item{just.fixed}{If TRUE, just the fixed part of the model is evaluated.}
 
 \item{LKinfo}{An object whose components specify the LatticeKrig
   spatial model.  This is usually created by the function
   \code{\link{LKrigSetup}}. If NULL, this object is created and returned as
   a component of the LKrig object.}
 
-\item{nx}{Number of grids in x for prediction grid.}
+\item{nx}{Number of grid points in x for the prediction grid.}
 
-\item{ny}{ Number of grids in y for prediction grid.}
+\item{ny}{ Number of grid points in y for the prediction grid.}
 
-\item{NtrA}{Number of random samples used in Monte Carlo method for
+\item{NtrA}{Number of random samples used in the Monte Carlo method for
 determining effective degrees of freedom. }
  
 \item{object}{An \code{LKrig} object.}
 
-\item{return.cholesky}{If TRUE the Cholesky decomposition is included
+\item{return.cholesky}{If TRUE, the Cholesky decomposition is included
     in the output list (with the name \code{Mc}). This is needed for
-    some of the subsequent computations such as finding prediction
+    some of the subsequent computations, such as finding prediction
     standard errors.  Set this argument to FALSE to avoid much larger
     objects when the decomposition is not needed. This option is often
     paired with a subsequent call to \code{LKrig} with
     \code{use.cholesky}. See the MLE.LKrig source code for details. }
 
-\item{return.levels}{If TRUE the predicted values for each level are
+\item{return.levels}{If TRUE, the predicted values for each level are
 returned as columns in a matrix. }
 
-\item{return.wXandwU}{If TRUE the matrices wX and xU are included in the LKrig object.}
+\item{return.wXandwU}{If TRUE, the matrices wX and wU are included in the LKrig object.}
 
-\item{stripAwght}{ If TRUE the attributes for the a.wght returned by the summary
+\item{stripAwght}{ If TRUE, the attributes for the a.wght returned by the summary
 are wiped out. Why do this? In some cases the a.wght list has some attributes
 attached to
-it that are large. For example if fastNormalize is TRUE for LKRectangle 
+it that are large. For example, if fastNormalize is TRUE for LKRectangle 
 there are some 
 precomputed matrices that are included to speed the normalization of the basis
-functions. These attributes make the a.wght itself hard to print out and if the
+functions. These attributes make the a.wght itself hard to print out, and if the
 summaries for many fits are accumulated these attributes greatly inflate the size
 of the results. }
 
-  \item{U}{For linear inverse problems the matrix that maps coefficients of the
-   fixed part of model to the predicted values of observations.}
+  \item{U}{For linear inverse problems, the matrix that maps coefficients of the
+   fixed part of the model to the predicted values of observations.}
 
   \item{UName}{Name to use for the U variable.}
 
-  \item{verbose}{If \code{TRUE} print out intermediate results and
+  \item{verbose}{If \code{TRUE}, print out intermediate results and
   messages.}
 
   \item{use.cholesky}{Use the symbolic part of the Cholesky
   decomposition passed in this argument.}
   
-  \item{X}{For linear inverse problems the matrix that maps coefficients of the basis
+  \item{X}{For linear inverse problems, the matrix that maps coefficients of the basis
   to the predicted values of observations. X must be in spam format. }
   	 
-  \item{xName}{Name to use for the x variable.This is needed so it can be 
+  \item{xName}{Name to use for the x variable. This is needed so it can be 
                passed from the top level \code{LKrig} function. }
   
   \item{wU}{The matrix U multiplied by the weights.}
@@ -173,39 +173,39 @@ of the results. }
  
   \item{xnew}{Matrix of locations for prediction.}
 
-  \item{xy}{Order of evaluating surface coordinates. This would be used if for example
+  \item{xy}{Order of evaluating surface coordinates. This would be used if, for example,
  a lon-lat surface needed to be transposed as a "lat-lon" object. Usually not needed.}
   \item{ZName}{Name to use for the Z variable.}
   \item{Znew}{Values of covariates, distinct from the spatial drift
   for predictions of data locations.}
 
-  \item{ZGrid}{ An array  or list form of covariates to use for prediction. This must match the
-\code{grid.list} argument. e.g. ZGrid and grid.list describe same grid. 
-If ZGrid is an array then the first two indices are the x and y locations in the 
-grid. The third index, if present, indexes the covariates. e.g. For evaluation on 
-a 10X15 grid and with 2 covariates. \code{ dim( ZGrid) == c(10,15, 2)}.
-If ZGrid is a list then the components x and y should match those of grid.list and
-the z component follows the shape described above for the no list case.   }
+  \item{ZGrid}{ An array or list form of covariates to use for prediction. This must match the
+\code{grid.list} argument, e.g., ZGrid and grid.list describe the same grid. 
+If ZGrid is an array, then the first two indices are the x and y locations in the 
+grid. The third index, if present, indexes the covariates. E.g., for evaluation on 
+a 10X15 grid with 2 covariates, \code{ dim( ZGrid) == c(10,15, 2)}.
+If ZGrid is a list, then the components x and y should match those of grid.list and
+the z component follows the shape described above for the non-list case.   }
 
-  \item{\dots}{For the methods additional arguments to pass to generic methods.
+  \item{\dots}{For the methods, additional arguments to pass to generic methods.
   
- For  LKrig  these extra arguments are interpreted as appropriate for the
+ For LKrig, these extra arguments are interpreted as appropriate for the
  LKrigSetup function and in fact they are just passed through to this function to 
  create an LKinfo object. 
  Of particular use is resetting the size of the memory allocation for the 
  sparse decomposition in spam. This is done by the argument
- \code{choleskyMemory}. This is a list in the format of the spam \code{memory} argument  for the
-	sparse cholesky function.
-	For example if a warning is printed that nnzR needs to be at least 2e5 in size, passing 
+ \code{choleskyMemory}. This is a list in the format of the spam \code{memory} argument for the
+	sparse Cholesky function.
+	For example, if a warning is printed that nnzR needs to be at least 2e5 in size, passing 
 	\code{choleskyMemory= list( nnzR= 2e5)} will avoid this warning. 
   
- See the help on \code{LKrigSetup} for explanation of the options. Typically one
- would setup the LKinfo object outside of this call and 
- just pass a few arguments that are being varied. In particular to 
- use LKrig with different lambda values   \code{lambda = 1e-3} in the call 
+ See the help on \code{LKrigSetup} for an explanation of the options. Typically, one
+ would set up the LKinfo object outside of this call and 
+ just pass a few arguments that are being varied. In particular, to 
+ use LKrig with different lambda values, \code{lambda = 1e-3} in the call 
  would reset the lambda value to 1e-3.
   The minimal set of arguments for a 2-d rectangular
- domain, however,  are  \code{alpha}, \code{nlevel}, \code{NC}, and \code{a.wght}.
+ domain, however, are \code{alpha}, \code{nlevel}, \code{NC}, and \code{a.wght}.
  
  \strong{alpha} The sequence of positive weights for each level of the multi-resolution process.
  Usually these sum to one and are interpreted as the variance of the process at each level. 
@@ -217,13 +217,13 @@ the z component follows the shape described above for the no list case.   }
 level increases the number of basis functions by roughly a factor of
 4. 
 
-\strong{NC} Number of lattice points in first level and along the largest 
-	dimension. e.g. if NC=5 and the domain is square the domain will 
+\strong{NC} Number of lattice points in the first level and along the largest 
+	dimension, e.g., if NC=5 and the domain is square, the domain will 
 	contain 25 lattice points at the first level. Note that there may be
 	additional lattice points added as buffers outside the spatial domain 
 	(default is 5 on each side). 
 
-Some additional arguments are \code{V} that defines a linear scaling of the 
+An additional argument is \code{V}, which defines a linear scaling of the 
 coordinates before the LatticeKrig model is applied. See details below. 
 
   }
@@ -237,29 +237,29 @@ field (or spatial process) is
  
  f(x) = N(x) + Z d + sum Phi.j(x) c.j.
 
-x is a location in two dimensions, N(x) is a low order (linear)
+x is a location in two dimensions, N(x) is a low-order (linear)
 polynomial, Z is a matrix of spatial covariates and d a coefficient
 vector. Phi.j for 1 <= j <= m is a set of fixed basis functions and
 c.j the coefficients. The variance of f(x) is given by the parameter
-\code{sigma2} throughout this package. As explained below the process f
+\code{sigma2} throughout this package. As explained below, the process f
 is a sum of \code{nlevel} independent processes that have different
-scales of spatial dependence.  The \code{alpha} gives the relative
+scales of spatial dependence.  The \code{alpha} vector gives the relative
 weighting between these processes.  Thus, the minimum set of
-parameters needed to describe the covariance of f are the integer
+parameters needed to describe the covariance of f is the integer
 \code{NC}, two scalars \code{sigma2} and \code{a.wght}, and a vector
-\code{alpha}. \code{alpha} has a length of  the number of multi-resolution
-levels but we recommend that it be constrained sum to one.  The parameter
+\code{alpha}. \code{alpha} has a length equal to the number of multi-resolution
+levels, but we recommend that it be constrained to sum to one.  The parameter
 sigma2 is the
-marginal variance of the process and this multiples alpha.  Thus in
-total there are a 1 + 2 + (nlevel - 1) parameters for a minimal
+marginal variance of the process and this multiplies alpha.  Thus, in
+total there are 1 + 2 + (nlevel - 1) parameters for a minimal
 specification of the covariance.  Note that this parsimonious
 specification results in a covariance that is close to being
 stationary and isotropic when \code{normalize} is \code{TRUE}.  An
 additional constraint on \code{alpha} is to make the weights
 \code{alpha[j]} proportional to \code{exp( - 2*j*nu)} where \code{nu}
-controls decay of the alpha weights. There is some theory to suggest
+controls the decay of the alpha weights. There is some theory to suggest
 that \code{nu} is analogous to the smoothness parameter from the Matern
-family (e.g. nu=.5 approximates the exponential). In this case the
+family (e.g., nu=.5 approximates the exponential). In this case, the
 covariance model requires just four parameters, \code{NC, sigma2, a.wght,
 nu}.
 
@@ -267,14 +267,14 @@ The data model is
 
  Y.k = f(x.k) + e.k
 
-Y.k are (scalar) observations made at spatial locations x.k with e.k
-uncorrelated normal errors with variance tau^2/weights. Thus there
+Y.k are (scalar) observations made at spatial locations x.k, with e.k
+uncorrelated normal errors with variance tau^2/weights. Thus, there
 is a minimum of one new parameter from the data model: tau. Note
 that prediction only depends on the ratio \code{lambda = tau^2/ sigma2}
 and not surprisingly lambda plays a key role in specifying and fitting
-a spatial model. Also taken with the model for f the minimum
-parameters needed for a spatial prediction are still four \code{NC,
-a.wght, nu} and \code{lambda}. For fixed lambda there are closed form 
+a spatial model. Also, taken with the model for f, the minimum
+parameters needed for a spatial prediction are still four: \code{NC,
+a.wght, nu} and \code{lambda}. For fixed lambda, there are closed-form 
 expressions for the MLEs for tau and sigma2. LKrig exploits this feature
 by depending on lambda and then computing the MLEs for tau and sigma2. 
 
@@ -282,34 +282,34 @@ The data model can also be written in vector form as
 
 Y =  T d + PHI c + e 
 
-Where T is a matrix that combines the low order polynomial with other
+where T is a matrix that combines the low-order polynomial with other
 possible covariates
-and PHI is the matrix basis functions evaluated at the observations. A
+and PHI is the matrix of basis functions evaluated at the observations. A
 simple extension 
- is considering a linear inverse problem form. This is an experimental of
+ is considering a linear inverse problem form. This is an experimental feature of
  LatticeKrig that is intended for solving large linear inverse problems. In
- this case
+ this case,
 one supplies to the \code{LKrig} function two matrices (in spam sparse
 format) such that
 
 Y = U d + X c + e. 
 
-This features allows for observations that are linear functionals of f and
+This feature allows for observations that are linear functionals of f and
 not necessarily the function evaluated at the observation locations. This
 model is useful for working with demographic
 or tomographic problems where the observations are expressed as particular
 integrals of f over 
 different regions or different projections. See the last example on how to
 use this option. 
-If U and X are not supplied the default is to consider a model with
-observations made at evaluating f at the observation locations. 
+If U and X are not supplied, the default is to consider a model with
+observations made by evaluating f at the observation locations. 
 
 \strong{About dense matrix computations:} The value of this package is to
 handle larger spatial data sets by exploiting sparse matrix methods using
-the spam package. However, for small problems, checking, or timing it is
+the spam package. However, for small problems, checking, or timing, it is
 useful to do the computations using the usual dense matrix decomposition.
-If the component \code{dense} in the LKinfo object is \code{TRUE} then dense
-(i.e. standard) methods will be used. Set this switch from the
+If the component \code{dense} in the LKinfo object is \code{TRUE}, then dense
+(i.e., standard) methods will be used. Set this switch in the
 LKrigSetup function.
 
 \strong{Spatial prediction:} The basis functions are assumed to be
@@ -318,7 +318,7 @@ distribution. Given this spatial model for f, it is possible to
 compute the conditional expectation of f given Y and also maximize the
 likelihood for the model parameters, lambda, alpha, and a.wght.  This
 setting is known as fixed rank Kriging and is a common strategy for
-formulating a spatial model. Typically fixed rank Kriging is used to
+formulating a spatial model. Typically, fixed rank Kriging is used to
 reduce the dimension of the problem by limiting the number of basis
 functions. We take a different approach in allowing for models that
 might even have more basis functions than observations. This provides
@@ -326,11 +326,11 @@ a spatial model that can come close to interpolating the observations
 and the spatial process is represented with many degrees of freedom.
 The key is to make sure the model ingredients result in sparse
 matrices where linear algebra is required for the computations. By
-doing so in this package it is possible to compute the estimates and
+doing so, in this package it is possible to compute the estimates and
 likelihood for large numbers of spatial locations. This model has an
 advantage over covariance tapering or compactly supported covariance
-functions (e.g. \code{fastTps} from \code{fields}), because the
-implied covariance functions can have longer range correlations.
+functions (e.g., \code{fastTps} from \code{fields}), because the
+implied covariance functions can have longer-range correlations.
 
 \strong{Radial basis functions ( Phi.j ) :}
  The basis functions are two-dimensional radial basis functions (RBFs)
@@ -344,19 +344,19 @@ implied covariance functions can have longer range correlations.
 
   0  otherwise.
 
- For a single level the RBFs are
+ For a single level, the RBFs are
 centered at a regular grid of points and with radial support
-\code{delta*overlap} where \code{delta} is the spacing between grid
+\code{delta*overlap}, where \code{delta} is the spacing between grid
 points. We will also refer to this grid of centers as a lattice and
 the centers are also referred to as "nodes" in the RBF literature. The
-overlap for the Wendland has the default value of 2.5 and this
+overlap for the Wendland has the default value of 2.5, and this
 represents a compromise between the number of nonzero matrix elements
 for computation and the shape of the covariance functions.
 
 To create a multi-resolution basis, 
 each subsequent level is based on a grid with delta divided by
 2. See the example below and \code{help(LKrig.basis)} for more details.
-For multiple levels the basis functions can be grouped according to
+For multiple levels, the basis functions can be grouped according to
 the resolution levels and the coefficients can be grouped in a similar
 manner. 
 There is one important difference in the basis construction -- a
@@ -365,18 +365,18 @@ radial basis function specification and is described below.
 
 \strong{Markov random field (GMRF) for the coefficients (c.j) :}
 Because the coefficients are identified with locations on a
-lattice  it is easy to formulate a Markov random field for their
+lattice, it is easy to formulate a Markov random field for their
 distribution based on the relationship to neighboring lattice points.
 The distribution on the basis function coefficients is a multivariate
- normal, with a mean of zero and the the precision matrix, Q, (inverse
+ normal with a mean of zero and precision matrix Q (the inverse
  of Q is the covariance matrix).  Q is partitioned in a block diagonal
  format corresponding to the organization of the basis functions and
  coefficients into levels of resolution. Moreover, coefficients at
- different levels are assumed to be independent and so Q will be block
- diagonal. If \code{nlevels} are specified, the ith block has a
+ different levels are assumed to be independent, and so Q will be block
+ diagonal. If \code{nlevel} levels are specified, the ith block has a
  precision matrix based on a spatial autoregression with
  \code{a.wght[i]} being related to the spatial autoregressive parameter(s).
- Schematically in the simplest case the weighting for an interior
+ Schematically, in the simplest case, the weighting for an interior
  lattice point with its four neighbors is
  
  
@@ -397,14 +397,14 @@ the lattice will result in a lattice of random variables that are
 independent.  The specific precision matrix for each block (level),
 Q.i, is implemented by \code{LKrig.MRF.precision}.  In the case when
 alpha is a scalar, let C.i be the vector of basis coefficients at the
-ith level then we assume that \code{ B \%*\% C.i} will be independent
+ith level; then we assume that \code{ B \%*\% C.i} will be independent
 N(0,1) random variables. By elementary properties of the covariance it
 follows that the precision matrix for C.i is Q.i= t(B)\%*\%B. Thus,
 given B one can determine the precision matrix and hence the
 covariance matrix.  Each row of B, corresponding to a point in the
 lattice in the interior, is "a" (\code{a.wght[i]}) on the diagonal and
 -1 at each of the four nearest neighbors of the lattice points. Points
-on the edges and corners just have less neighbors but get the same
+on the edges and corners just have fewer neighbors but get the same
 weights.
  
 This description is a spatial autoregressive model (SAR). The matrix Q
@@ -412,7 +412,7 @@ will of course have more nonzero values than B and the entries in Q
 can be identified as the weights for a conditional autoregressive
 model (CAR). Moreover, the CAR specification defines the neighborhood
 such that the Markov property holds.  Values for \code{a.wght[i]} that
-are greater than 4 give reasonable covariance models.  Moreover
+are greater than 4 give reasonable covariance models.  Moreover,
 setting a.wght[i] to 4 and \code{normalize} to FALSE in the call to
 LKrig will give a thin-plate spline type model that does not have a
 range parameter. An approximate strategy, however, is to set a.wght
@@ -420,15 +420,15 @@ close to 4 and get some benefit from the normalization to reduce edge
 effects.
 
 \strong{Multi-resolution process} Given basis functions and
- coefficients at each level we have defined a spatial process g.i that
+ coefficients at each level, we have defined a spatial process g.i that
  can be evaluated at any location in the domain. These processes are
  weighted by the parameter vector alpha and then added together to
  give the full process.  It is also assumed that the coefficients at
- different resolution levels are independent and so the processes at
+ different resolution levels are independent, and so the processes at
  each level are also independent. The block diagonal structure for Q
  does not appear to limit how well this model can approximate standard
- spatial models and simplifies the computations.  If the each g.i is
- normalized to have a marginal variance of one then g will have a
+ spatial models and simplifies the computations.  If each g.i is
+ normalized to have a marginal variance of one, then g will have a
  variance that is the sum of the alpha parameters. Usually it is
  useful to constrain the alpha parameters to sum to one and then
  include an additional variance parameter, sigma2, to be the marginal
@@ -439,33 +439,33 @@ g(x) = sqrt(sigma2) * sum.i sqrt(alpha[i]) * g.i(x)
 
 The specification of the basis and GMRF is through the components of
 the object LKinfo, a required component for many LatticeKrig
-functions. High level functions such as \code{LKrig} only require a
-minimal amount of information and combined with default choices create
+functions. High-level functions such as \code{LKrig} only require a
+minimal amount of information and, combined with default choices, create
 the LKinfo list. One direct way to create the complete list is to use
-\code{LKrigSetup} as in the example below.  For \code{nlevel==1} one
+\code{LKrigSetup} as in the example below.  For \code{nlevel==1}, one
 needs to specify \code{a.wght}, \code{NC}, and also \code{lambda}
 related to the measurement error variance.  For a multi-resolution
 setup, besides these parameters, one should consider different values
-of \code{alpha} keeping in mind that if this vector is not constrained
-in some way ( e.g. \code{sum(alpha)==1}) it will not be identifiable
+of \code{alpha}, keeping in mind that if this vector is not constrained
+in some way ( e.g., \code{sum(alpha)==1}) it will not be identifiable
 from \code{lambda}.
 
 
  \strong{The covariance derived from the GMRF and basis functions:} An
 important part of this method is that the GMRF describes the
-coefficients of the basis functions rather than the field itself. Thus
+coefficients of the basis functions rather than the field itself. Thus,
 in order to determine the covariance for the observed data one needs
 to take into account both the GMRF covariance and the expansion using
 the basis functions. The reader is referred to the function
 \code{LKrig.cov} for an explicit code that computes the implied
 covariance function for the process f.  Formally, if P is the
-covariance matrix (the inverse of Q) for the coefficients then the
-covariance between the field at two locations x1 and x2, will be
+covariance matrix (the inverse of Q) for the coefficients, then the
+covariance between the field at two locations x1 and x2 will be
 
    sum_ij P_ij Phi.i(x1) Phi.j(x2)
 
  Moreover, under the assumption that coefficients at different levels
-are independent this sum can be decomposed into sums over the separate
+are independent, this sum can be decomposed into sums over the separate
 levels.  The function \code{LKrig.cov} evaluates this formula based on
 the LKrig object (\code{LKinfo}) at arbitrary groups of locations
 returning a cross covariance matrix. \code{LKrig.cov.plot} is a handy
@@ -478,8 +478,8 @@ for checking and examining the implied covariance function.
 \strong{Normalizing the basis functions} The unnormalized basis
 functions result in a covariance that has some non-stationary
 artifacts (see example below). For a covariance matrix P and for any
-location x one can evaluate the marginal variance of the process using
-unnormalized basis functions for each multi-resolution level.  Based
+location x, one can evaluate the marginal variance of the process using
+unnormalized basis functions for each multi-resolution level.  Based on
 this computation there is a weighting function, say w.i(x), so that
 when the normalized basis w.i(x) Phi.i(x) is used the marginal
 variance for the multi-resolution process at each level will be one.
@@ -489,8 +489,8 @@ useful to avoid obvious artifacts resulting from the use of a finite
 spatial domain (edge effects) and the discretization used in the basis
 function model. This is an explicit way to make the model stationary
 in the marginal variance with the result that the covariance also
-tends to be closer to a stationary model. In this way the
-discretization and edges effects associated with the GMRF can be
+tends to be closer to a stationary model. In this way, the
+discretization and edge effects associated with the GMRF can be
 significantly diminished.
 
 The default in \code{LKrig} is \code{normalize = TRUE}. It is an open
@@ -499,15 +499,15 @@ kind of explicit normalization. There is the opportunity within the
 \code{LKrig.basis} function to only normalize specific levels with the
 \code{normalize} being extended from a single logical to a vector of
 logicals for the different levels.  To examine what these edge effect
-artifacts are like the marginal variances for a 6 by 6 basis is
+artifacts are like, the marginal variances for a 6 by 6 basis is
 included at the end of the Examples Section.
 
 \strong{Non-stationary and anisotropic modifications to the covariance}
  The simplest way to build in departures from isotropy is to scale the coordinates.
 The device to specify this transformation is including the \code{V} argument
-in setting up the LKinfo object or passed in the  \dots  for this function. 
-\code{V} should be a matrix that represents the transposed, inverse transformation applied to the raw coordinates.  For example if \code{x1} are  locations  d- dimensions 
-( i.e. x1 has d columns) and \code{V} is a dXd matrix then the transformed coordinates are 
+in setting up the LKinfo object or passing it in the \dots for this function. 
+\code{V} should be a matrix that represents the transposed, inverse transformation applied to the raw coordinates.  For example, if \code{x1} are locations in d dimensions 
+( i.e., x1 has d columns) and \code{V} is a dXd matrix, then the transformed coordinates are 
 
  x1Transformed <- x1 \%*\% t(solve(V))
  
@@ -528,10 +528,10 @@ points( x\%*\%solve(t(V)), col="red", pch=16)
 # the model is fit to these locations. 
 }
 Keep in mind that a practical use of this argument is just to
-scale a variable(s) that is \code{V}, a diagonal matrix with diagonal elements being  the values to scale the individual coordinates. 
+scale the variables, that is, \code{V} is a diagonal matrix with diagonal elements being the values to scale the individual coordinates. 
 
 Given that the process at each level has been normalized to have
-marginal variance of one there are several other points where the
+marginal variance of one, there are several other points where the
 variance can be modified. The variance at level i is scaled by the
 parameters \code{alpha[i]} and the marginal variance of the process is
 scaled by \code{sigma2}.  Each of these can be extended to have some
@@ -542,8 +542,8 @@ spatially varying multiplier. This component is specified by the
 object \code{sigma2.object}. By default this is not included (or assumed
 to be identically one) but, if used, the full specification for the
 marginal variance of the spatial process at location \code{x} is
-formally: \code{sigma2 * predict(sigma2.object, x) * sum( alpha)} There is
-then a problem of identifiability between these and a good choice is
+formally: \code{sigma2 * predict(sigma2.object, x) * sum( alpha)}. There is
+then a problem of identifiability between these, and a good choice is
 to constrain \code{sum(alpha) ==1} so that \code{sigma2*
 predict(sigma2.object, x)} is associated with the marginal variance of
 the full spatial process.
@@ -553,27 +553,27 @@ vary across space and at each level. The model in this case could be
 
 g(x) = sqrt(sigma2(x)) * sum.i sqrt(alpha(x).i) * g.i(x)
 
-To specify this case \code{alpha} should be a list
-with \code{nlevel} components and each component being a "predict" object that will evaluate the alpha  variance at a given level at arbitrary spatial locations. 
-Explicitly alpha should be set up so that  \code{ predict(alpha[[l]], x1) } will return a vector of  values for alpha at level \code{l} and at locations \code{x1}. This happens in \code{LKrig.basis} and the user is referred to this function to see how it is handled and possibly to make modifications to the model.  Similar to the scalar alpha case we recommend that the alpha's across levels sum to one and it still may make sense to have the sigma2 parameter vary across space as well. Here alpha would control a varying correlation range and sigma2 the marginal variance. 
+To specify this case, \code{alpha} should be a list
+with \code{nlevel} components, with each component being a "predict" object that will evaluate the alpha variance at a given level at arbitrary spatial locations. 
+Explicitly, alpha should be set up so that \code{ predict(alpha[[l]], x1) } will return a vector of values for alpha at level \code{l} and at locations \code{x1}. This happens in \code{LKrig.basis} and the user is referred to this function to see how it is handled and possibly to make modifications to the model.  Similar to the scalar alpha case, we recommend that the alphas across levels sum to one, and it still may make sense to have the sigma2 parameter vary across space as well. Here alpha would control a varying correlation range and sigma2 the marginal variance. 
 
 
 LKrig also has the flexibility to handle more general weights in the
 GMRF.  This is accomplished by \code{a.wght} being a list with as many
-components as levels. If each component is a vector of length nine
+components as levels. If each component is a vector of length nine,
 then these are interpreted as the weights to be applied for the
-lattice point and its 8 nearest neighbors see  the commented source code in \code{LKrigSAR.LKRectangle} for details. If
-each component is a matrix then these are interpreted as the
-(non-stationary) center weights for each lattice point. Finally if the
-component is an array with three dimensions this specifies the center
-and 8 nearest neighbors for every point in the lattice.  At this point
-the choice of these weights beyond a stationary model is experimental
+lattice point and its 8 nearest neighbors; see the commented source code in \code{LKrigSAR.LKRectangle} for details. If
+each component is a matrix, then these are interpreted as the
+(non-stationary) center weights for each lattice point. Finally, if the
+component is an array with three dimensions, this specifies the center
+and 8 nearest neighbors for every point in the lattice.  At this point,
+the choice of these weights beyond a stationary model is experimental,
 and we will defer further documentation of these features to a future
 version of this package. 
 
 \strong{The smoothing parameter lambda and effective degrees of
 freedom} Consistent with other fields package functions, the two main
-parameters in the model, tau^2 and sigma2 are parameterized as lambda =
+parameters in the model, tau^2 and sigma2, are parameterized as lambda =
 tau^2/sigma2 and sigma2. The MLEs for sigma2 and tau can be written in
 closed form as a function of lambda and these estimates can be
 substituted into the full likelihood to give a concentrated version
@@ -584,36 +584,36 @@ and covariance. A more useful interpretation of lambda is through the
 effective degrees of freedom and an approximate value is found by
 default using a Monte Carlo technique. The effective degrees of
 freedom will vary with the dimension of the fixed regression part of
-the spatial model ( typical 3 = constant + linear terms) and the total
+the spatial model ( typically 3 = constant + linear terms) and the total
 number of observations. It can be interpreted as the approximate
 number of "parameters" needed to represent the spatial prediction
-surface. For a fixed covariance model the spatial estimate at the
+surface. For a fixed covariance model, the spatial estimate at the
 observation locations can be represented as f hat = A(lambda) y where
 A is a matrix that does not depend on observations.  The effective
 number of degrees of freedom is the trace of A(lambda) in analogy to
 the least squares regression "hat" matrix and has an inverse,
 monotonic relationship to lambda. The Monte Carlo method uses the fact
-that if e are iid N(0,1) E( t(e) A(lambda) e) = trace( A(lambda)).
+that if e are iid N(0,1), then E( t(e) A(lambda) e) = trace( A(lambda)).
 
 
 %\strong{An Extension to linear inverse problems} 
 
 \strong{Descriptions of specific functions and objects:}
 
-\strong{\code{LKrig}: } Find spatial process estimate for fixed
+\strong{\code{LKrig}: } Finds the spatial process estimate for a fixed
 covariance specified by \code{nlevel}, \code{alpha}, \code{a.wght},
  \code{NC}, and \code{lambda}
 or this information in an \code{LKinfo} list.
 
 \strong{\code{predict.LKrig, predictSE.LKrig}: } 
-These functions evaluate the model at the the data locations or at
+These functions evaluate the model at the data locations or at
 \code{xnew} if it is included. Note the use of the \code{drop.Z}
 argument to either include the covariates or just restrict the
 computation to the spatial drift and the smooth component. If
-\code{drop.Z} is FALSE then then \code{Znew} needs to be included for
+\code{drop.Z} is FALSE, then \code{Znew} needs to be included for
 predictions off of the observation locations. The standard errors are
 computed under the assumption that the covariance is known, that it is
-the TRUE covariance for the process, and both the process and
+the TRUE covariance for the process, and that both the process and
 measurement errors are multivariate normal. The formula that is used
 involves some recondite shortcuts for efficiency but has been checked
 against the standard errors found from an alternative formula in the
@@ -625,9 +625,9 @@ sub-directory for details.)
 \value{
 
 \strong{LKrig:}  
-A LKrig class object with components for evaluating the estimate at
-arbitrary locations, describing the fit and as an option (with
-\code{Mc.return=TRUE}) the Cholesky decomposition to allow for fast
+An LKrig class object with components for evaluating the estimate at
+arbitrary locations, describing the fit, and as an option (with
+\code{return.cholesky = TRUE}) the Cholesky decomposition. This allows for fast
 updating with new values of lambda, alpha, and a.wght.  The "symbolic"
 first step in the sparse Cholesky decomposition can also be used to
 compute the sparse Cholesky decomposition for a different positive
@@ -647,8 +647,8 @@ predictions or standard errors.
 \strong{predictSurface.LKrig:} A list in image format
 (i.e. having components \code{x,y,z}) of the surface evaluated on a
 regular grid. This surface can then be plotted using several different
-R base package and fields functions e.g. \code{image},
-\code{image.plot}\code{contour}, \code{persp}, \code{drape.plot}. The
+R base package and fields functions, e.g., \code{image},
+\code{image.plot}, \code{contour}, \code{persp}, \code{drape.plot}. The
 \code{surface} method just calls this function and then a combination
 of the image and contour plotting functions.
 

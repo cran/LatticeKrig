@@ -28,13 +28,13 @@
 \alias{gridList-class}
 \alias{gridListInfo}
 \alias{gridList}
-\title{Class \code{"gridList"}. A  description of a regular and 
+\title{Class \code{"gridList"}. A description of a regular and 
 	multidimensional grid.}
 \description{
 	This object is mainly designed to work with methods that take a 
 	set of locations organized on a grid. The object is a list where
-	there are as many components as dimensions and  each list component is a vector of values being the grid points in that dimension. It is consistent with the older use of the older \code{grid.list} format used in the fields package.
-	This form is somewhat redundant because for an equally spaced grid all one needs is the beginning value, spacing and number of points but it makes it simpler to pass the grid information to functions such as image and contour. 
+	there are as many components as dimensions and each list component is a vector of values being the grid points in that dimension. It is consistent with the older \code{grid.list} format used in the fields package.
+	This form is somewhat redundant because, for an equally spaced grid, all one needs is the beginning value, spacing, and number of points, but it makes it simpler to pass the grid information to functions such as image and contour. 
 	
 %%  ~~ A concise (1-5 lines) description of what the class is. ~~
 }
@@ -48,11 +48,11 @@ gridListInfo(gridList)
 \section{Objects from the Class}{
 
 This object is a list where each component is a vector of 
-grid points in a particular dimension. For example
+grid points in a particular dimension. For example,
 
 \code{ grid<- structure(list( x= seq( -1,1,,20), y= seq( 0,1,,15)), class= "gridList"} 
 
-would create this object for a 2d grid with 20 and 15 points over the 
+would create this object for a 2-d grid with 20 and 15 points over the 
 ranges [-1,1] and [0,1]. 
 The component names ( "x" and "y" in this case) are optional. 
 
@@ -69,7 +69,7 @@ The function \code{gridListInfo} extracts some summary information that is used 
 %%  ~~who you are~~
 }
 \seealso{
-	LKrigDistance  and  LKrigDistGrid LKrigLatticeCenters
+	LKrigDistance, LKDistGrid, and LKrigLatticeCenters
 %%  ~~objects to See Also as \code{\link{~~fun~~}}, ~~~
 %%  ~~or \code{\linkS4class{CLASSNAME}} for links to other classes ~~~
 }

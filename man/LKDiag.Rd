@@ -33,7 +33,7 @@ The matrix can be any size, not necessarily square, and the user can specify arb
 If \code{ncol} is not set, the output will be a square matrix. If \code{diags} is not set, the entries 
 will be placed as close as possible to the main diagonal; e.g. passing in one value for \code{entries} 
 will produce a diagonal matrix, and passing in a vector of 3 values will produce a tridiagonal matrix. 
-If an even number of entries are provided, they will be placed symmetrically around the main diagonal, 
+If an even number of entries is provided, they will be placed symmetrically around the main diagonal, 
 leaving the main diagonal as zeroes.
 }
 
@@ -49,13 +49,13 @@ full = FALSE)
 \item{diags}{The diagonals to put the entries on. 0 corresponds to the main diagonal, positive values 
 go above the main diagonal, and negatives go below.}
 \item{ncol}{The number of columns in the matrix, if it's different from the number of rows.}
-\item{full}{If TRUE return a dense matrix in the usual R matrix format. If FALSE return a sparse
-matrix in spam format. }
+\item{full}{If TRUE, return a dense matrix in the usual R matrix format. If FALSE, return a sparse
+matrix in spam format.}
 
 }
 
 \value{
-\strong{LKDiag} returns a (dense) matrix with the given diagonals.
+\strong{LKDiag} returns a (sparse) matrix with the given diagonals.
 }
 
 \author{

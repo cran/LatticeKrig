@@ -24,15 +24,17 @@
 
 \name{nonstationaryModels}
 \alias{nonstationaryModels}
+\alias{STUNtoAwghtObject}
+% \alias{plot_cov_surface}
 \title{Specifying non-stationary models}
 \description{An overview of specifying non-stationary 
 and anisotropic models with some specific examples showing how to vary the 
 alpha, sigma2 and a.wght parameters.}
 \details{
-The Lattice Krig model can be extended in a natural way to have a  
+The LatticeKrig model can be extended in a natural way to have a 
 non-stationary covariance that has a multi-scale structure. 
 
-The default and  process model has the form 
+The default process model has the form 
 
  \deqn{ g(x)= \sum_{l=1}^L g_l(x)
 }
@@ -40,19 +42,19 @@ where g_l(x) are processes defined by fixed basis functions and with
 coefficients that follow a mean zero multivariate normal distribution
 and with dependence described by a spatial autoregression (SAR).
 
-Under the model with approximate stationarity the SAR is parameterized by
+Under the model with approximate stationarity, the SAR is parameterized by
 a set of a.wght values that are applied in the same way to every
 lattice point and its neighbors. When the process is normalized to
 have constant marginal variance, the variance of g_l(x) is given by
-sigma2* alpha_l. We recommend that the alpha parameters sum to one and so
+sigma2* alpha_l. We recommend that the alpha parameters sum to one, and so
 the marginal variance of g(x) is given by sigma2. This package allows for
 the parameters a.wght, sigma2, and alpha to vary over the spatial
-domain. In this way the variance of g_l(x) is given by
+domain. In this way, the variance of g_l(x) is given by
 sigma2(x)alpha_l(x) and g(x) by sigma2(x) provided alpha_l sums to one. The
-a.wght parameters can different values at each lattice point and
+a.wght parameters can take different values at each lattice point and
 possibly at each level. Some preliminary results suggest that having
 a.wght vary differently for different levels may be too much
-flexibility and may not needed, but examples are still provided. One
+flexibility and may not be needed, but examples are still provided. One
 way in which such flexibility (non-stationarity and anisotropy across 
 multiple resolutions) in both alpha and a.wght could be useful is for 
 creating models with non-monotonically decaying covariance. 
@@ -62,14 +64,44 @@ Essentially they involve specifying one or more of the arguments:
 \code{a.wghtObject}, \code{sigma2.object} or \code{alphaObject}, in the call to 
 \code{LKrigSetup}. 
 
-\bold{a.wght}  The general form of this object is as a list of matrices.
+\bold{Workflow and main functions.} Every model here is specified by
+building an \code{LKinfo} object with a single call to
+\code{\link{LKrigSetup}}; the non-stationary features are switched on
+through its arguments \code{a.wghtObject}, \code{sigma2.object} and
+\code{alphaObject}, so nothing else about the interface changes. Once an
+\code{LKinfo} object exists, it can be used to simulate realizations with
+\code{\link{LKrig.sim}} (as in all the examples below), to fit the model to
+data and evaluate the likelihood with \code{\link{LKrig}}, and to predict at
+new locations with \code{\link{predict.LKrig}} or simulate conditionally with
+\code{\link{LKrig.sim.conditional}}. Internally, \code{LKrigSetup} passes the
+\code{*.object} arguments to \code{\link{LKrigSetupAwght}} and
+\code{\link{LKrigSetupAlpha}}, which evaluate them at the lattice points and
+store the resulting per-lattice weights; these are the functions to look at if
+you want to confirm a parameter surface was interpreted as intended.
+
+\bold{The predict contract.} The only thing a parameter object must do is
+respond to \code{predict(object, x)} by returning the parameter value(s) at an
+arbitrary matrix of locations \code{x}. LatticeKrig does not care how; you
+supply an object whose class has a \code{predict} method, and
+\code{LKrigSetupAwght}/\code{LKrigSetupAlpha} call that method at the lattice
+points. The examples define three lightweight classes for this purpose --
+\code{constantValue}, \code{surfaceGrid} and \code{multivariateSurfaceGrid} --
+with matching \code{predict} methods; the two grid classes simply interpolate
+a stored image with \code{\link[fields]{interp.surface}}. Because the method is
+evaluated at every lattice point, the parameter surface must cover the entire
+lattice, which extends past \code{sDomain} by the buffer region set by
+\code{NC.buffer}. This is why the coarse parameter grid in the examples is
+deliberately larger than \code{sDomain}: evaluating outside it would return
+\code{NA} weights.
+
+\bold{a.wght} The general form of this object is a list of matrices.
 In this case
 length( a.wght) = nlevel and a.wght[[l]] is a matrix where the number of rows
-is equal to the number of lattice points at level $l$ and in the order that
+is equal to the number of lattice points at level l and in the order that
 they are indexed for the SAR matrix.  The number of columns depends on the 
-particular geometry but we explain how this works for the rectangular spatial
-domain, LKRectangle. Here  a.wght[[l]]  has either 1 or 9 columns depending 
-if anisotropy is specified. The weights for the LKRectangle anisotropy case 
+particular geometry, but we explain how this works for the rectangular spatial
+domain, LKRectangle. Here a.wght[[l]] has either 1 or 9 columns, depending 
+on whether anisotropy is specified. The weights for the LKRectangle anisotropy case 
 are organized as
 
 \preformatted{
@@ -78,30 +110,53 @@ are organized as
     3 6 9
 }
 
-So an isotropic model with the center value as 4.5  looks like
+So an isotropic model with the center value as 4.5 looks like
 
 \preformatted{
      0   -1    0
     -1   4.5  -1
      0   -1    0
 }
-and unrolled in the form  of the anisotropic format the  row in 
+and, unrolled in the form of the anisotropic format, the row in 
 a.wght[[l]] corresponding to this lattice point would be 
 
 \code{ c( 0, -1, 0, -1, 4.5, -1, 0,-1, 0)}.
 
 Specifying the matrices of a.wghts directly can be involved because
-one needs to known the lattice information. An easier way to
+one needs to know the lattice information. An easier way to
 accomplish specifying these models is to use a function on the spatial
 domain to define the a.wght values based on the locations of the
-lattice points. In this case one would pass an object, a.wghtObject,
+lattice points. In this case, one would pass an object, a.wghtObject,
 that describes the function. This object needs to be defined so that
 predict(a.wghtObject, x) will evaluate the function at the locations
-x. (See example below.). With this object, LKrigSetupAwght will
+x. (See example below.) With this object, LKrigSetupAwght will
 evaluate the function at the lattice points and so create the correct
 list of matrices.
 
-\bold{alpha}. To specify spatial varying alpha parameters one
+\bold{Choosing an a.wght specification.} There is a natural progression from
+stationary to fully non-stationary, and the examples below walk through it:
+\itemize{
+\item a scalar \code{a.wght} (> 4 in two dimensions) -- stationary, isotropic;
+\item a length-9 stencil passed as \code{a.wght = list(stencil)} -- stationary
+but anisotropic (Example 5);
+\item a \code{constantValue} object holding that 9-vector -- the same
+anisotropic stencil supplied through the object interface, useful as a check
+(Example 6);
+\item a \code{surfaceGrid} object (one value per location) -- non-stationary,
+isotropic (Example 3);
+\item a \code{multivariateSurfaceGrid} object (nine values per location, stored
+as \code{z[,,1:9]}) -- fully non-stationary and anisotropic, applied to every
+level (Examples 7 and 8);
+\item a \code{multivariateSurfaceGridList}, a list of
+\code{multivariateSurfaceGrid} objects with one entry per level -- a different
+non-stationary anisotropic field at each resolution (Examples 9 and 10).
+}
+The list form is the only way to let a.wght differ by level; a single object is
+reused at every level. Its \code{predict} method takes an extra \code{level}
+argument so that \code{\link{LKrigSetupAwght}} can select the correct layer for
+each resolution.
+
+\bold{alpha} To specify spatially varying alpha parameters one
 specifies \code{alphaObject} as a list of objects where the predict
 function works:
 
@@ -111,15 +166,27 @@ The result should give the values for alpha_l(x) with \code{x} a
 matrix of arbitrary locations.
 
 One should also set the vector of usual alpha parameters equal to all
- ones so only the spatially varying values are used for the variance.
- E.g. alpha= rep( 1, nlevel)
+ ones so that only the spatially varying values are used for the variance.
+ E.g., alpha= rep( 1, nlevel).
  
 
-\bold{sigma2} The object \code{sigma2.object} is used define a spatially
-varying sigma2(x). Like alpha and a.wght this object must work with the
+\bold{sigma2} The object \code{sigma2.object} is used to define a spatially
+varying sigma2(x). Like alpha and a.wght, this object must work with the
 predict function.
 
 \code{predict(sigma2.object, x)}
+
+\bold{What this enables.} Varying \code{alpha}, \code{sigma2} and \code{a.wght}
+independently across space and across levels yields covariance models well
+beyond the stationary default: locally varying range and marginal variance,
+direction-dependent correlation, resolution-dependent structure, and -- by
+combining a non-stationary \code{alphaObject} with level-specific a.wght --
+covariances that are not monotonically decreasing, including long-range
+"teleconnection" dependence between separated regions (Example 10).
+}
+
+\author{
+Antony Sikorski, Email: antony.sikorski@gmail.com
 }
 
 \examples{
@@ -267,7 +334,7 @@ set.seed(123)
 simField_alpha<- LKrig.sim( fineGrid, LKinfo_alpha)
 image.plot( as.surface( fineGrid, simField_alpha),
             main = "Spatially Varying Alpha Parameters (3 Levels)")
-
+\dontrun{
 ######################################################
 ##### Example 3: Spatially varying a.wght parameters 
 ##### See above comments and setup
@@ -294,6 +361,8 @@ set.seed(123)
 simField_awght<- LKrig.sim( fineGrid, LKinfo_awght)
 image.plot( as.surface( fineGrid, simField_awght),
             main = "Spatially Varying a.wght Parameters")
+}
+\dontrun{
 ##############################################
 ###### Example 4: 1-D example
 #############################################
@@ -313,6 +382,9 @@ simField_1d<- LKrig.sim( xFine_1d, LKinfo_1d, M=5)
 matplot( xFine_1d, simField_1d, type="l", lty=1, lwd = 1.5,
          main = "1-D LatticeKrig Simulation (5 Realizations)",
          xlab = "x", ylab = "Simulated Values")
+}
+
+\dontrun{
 ##################################################
 ######## Example 5: Anisotropy in a.wght
 ##################################################
@@ -332,6 +404,8 @@ set.seed(123)
 simField_aniso_stat<- LKrig.sim( fineGrid, LKinfo_aniso_stat)
 image.plot( as.surface( fineGrid, simField_aniso_stat),
             main = "Stationary Anisotropic Covariance")
+
+}
 
 \dontrun{
   
@@ -446,30 +520,35 @@ image.plot( as.surface( fineGrid, simField_aniso_stat),
   ######## Same for both levels
   #####################################################
   
-  # Create the a.wghts for the first level 
-  awghtObj_level1 <- create_awght_obj(
-    sidelen = sidelen_bf_1, 
-    awght_config = "constant",
-    awght_override = TRUE, 
-    awght_override_val = 0.01,
-    theta_config = "constant", 
-    theta_override = TRUE,
-    theta_override_val = -pi/4,
-    rho_config = "constant",
-    rho_override = TRUE,
-    rho_override_val = 5,
-    plotting = TRUE,
-    data_rows = nrows_advanced,
-    awghts = awghts,
-    low_awghts=low_awghts,
-    high_awghts=high_awghts
-    
+  # Create the a.wghts for the first level
+  gridList_bf1 <- list(x = seq(-1, 1, length.out = sidelen_bf_1),
+                       y = seq(-1, 1, length.out = sidelen_bf_1))
+  sGrid_bf1 <- make.surface.grid(gridList_bf1)
+  n_bf1 <- sidelen_bf_1^2
+  
+  kappa2_level1 <- generate_param_field("awght", "constant", sGrid_bf1,
+                                        sidelen_bf_1, sidelen_bf_1, n_bf1,
+                                        awghts, low_awghts, high_awghts) - 4
+  kappa2_level1[] <- 0.01   # awght override
+  
+  theta_level1 <- generate_param_field("theta", "constant", sGrid_bf1,
+                                       sidelen_bf_1, sidelen_bf_1, n_bf1,
+                                       awghts, low_awghts, high_awghts)
+  theta_level1[] <- -pi/4   # theta override
+  
+  rho_level1 <- generate_param_field("rho", "constant", sGrid_bf1,
+                                     sidelen_bf_1, sidelen_bf_1, n_bf1,
+                                     awghts, low_awghts, high_awghts)
+  rho_level1[] <- 5         # rho override
+  
+  awghtObject_level1 <- STUNtoAwghtObject(
+    gridlist        = gridList_bf1,
+    kappa2          = kappa2_level1,
+    theta           = theta_level1,
+    rho             = rho_level1,
+    sanity_plotting = TRUE
   )
-  
-  # The type of object determines the predict function called
-  awghtObject_level1 <- awghtObj_level1$awght
-  class( awghtObject_level1)<- "multivariateSurfaceGrid"
-  
+
   LKinfo_ex8<- LKrigSetup(sGrid_advanced, NC = sidelen_bf_1, NC.buffer=0,
                           alpha = c(0.3, 0.7), 
                           nlevel = 2, 
@@ -486,37 +565,39 @@ image.plot( as.surface( fineGrid, simField_aniso_stat),
   ######## Different for each level
   #####################################################
   \dontrun{
-  # Create the a.wghts for the second level 
-  awghtObj_level2 <- create_awght_obj(
-    sidelen = sidelen_bf_2, 
-    awght_config = "constant",
-    awght_override = TRUE, 
-    awght_override_val = 4.0,
-    theta_config = "constant", 
-    theta_override = TRUE,
-    theta_override_val = pi/4,
-    rho_config = "constant",
-    rho_override = TRUE,
-    rho_override_val = 40,
-    plotting = TRUE,
-    data_rows = nrows_advanced,
-    awghts = awghts,
-    low_awghts=low_awghts,
-    high_awghts=high_awghts
+  # Create the a.wghts for the second level
+  gridList_bf2 <- list(x = seq(-1, 1, length.out = sidelen_bf_2),
+                       y = seq(-1, 1, length.out = sidelen_bf_2))
+  sGrid_bf2 <- make.surface.grid(gridList_bf2)
+  n_bf2 <- sidelen_bf_2^2
+  
+  kappa2_level2 <- generate_param_field("awght", "constant", sGrid_bf2,
+                                        sidelen_bf_2, sidelen_bf_2, n_bf2,
+                                        awghts, low_awghts, high_awghts) - 4
+  kappa2_level2[] <- 4.0    # awght override
+  
+  theta_level2 <- generate_param_field("theta", "constant", sGrid_bf2,
+                                       sidelen_bf_2, sidelen_bf_2, n_bf2,
+                                       awghts, low_awghts, high_awghts)
+  theta_level2[] <- pi/4    # theta override
+  
+  rho_level2 <- generate_param_field("rho", "constant", sGrid_bf2,
+                                     sidelen_bf_2, sidelen_bf_2, n_bf2,
+                                     awghts, low_awghts, high_awghts)
+  rho_level2[] <- 40        # rho override
+  
+  awghtObject_level2 <- STUNtoAwghtObject(
+    gridlist        = gridList_bf2,
+    kappa2          = kappa2_level2,
+    theta           = theta_level2,
+    rho             = rho_level2,
+    sanity_plotting = TRUE
   )
-  
-  awghtObject_level2 <- awghtObj_level2$awght
-  class( awghtObject_level2)<- "multivariateSurfaceGrid"
-  
-  # Pack both multivariateSurfaceGrid objects into
-  # multivariateSurfaceGridList object (required for level-specific parameters)
-  awghtObjectList_ex9 <- list(awghtObject_level1, awghtObject_level2)
-  class(awghtObjectList_ex9) <- "multivariateSurfaceGridList"
   
   LKinfo_ex9<- LKrigSetup(sGrid_advanced, NC = sidelen_bf_1, NC.buffer=0,
                           alpha = c(0.3, 0.7), 
                           nlevel = 2, 
-                          a.wghtObject =  awghtObjectList_ex9)
+                          a.wghtObject =  awghtObject_level2)
   
   simField_ex9 <- LKrig.sim( sGrid_advanced, LKinfo_ex9)
   imagePlot(as.surface(sGrid_advanced, simField_ex9), col = turbo(256),
@@ -588,7 +669,7 @@ image.plot( as.surface( fineGrid, simField_aniso_stat),
                            alpha = c(1,1),
                            alphaObject = alphaObject_ex10, 
                            nlevel = 2, 
-                           a.wghtObject =  awghtObjectList_ex9)
+                           a.wghtObject = awghtObject_level2)
   
   simField_ex10 <- LKrig.sim( sGrid_advanced, LKinfo_ex10)
   imagePlot(as.surface(sGrid_advanced, simField_ex10), col = turbo(256), 
@@ -602,6 +683,7 @@ image.plot( as.surface( fineGrid, simField_aniso_stat),
   #####################################################
   
   \dontrun{
+  set.panel( 3,2)
   # Plot covariance for Example 8
   plot_cov_surface(
     LKinfo = LKinfo_ex8,
@@ -635,10 +717,11 @@ image.plot( as.surface( fineGrid, simField_aniso_stat),
     loc_x = 0,
     loc_y = 0,
     plotting = TRUE,
-    cov_contour = FALSE,
+    cov_contour = TRUE,
     nrows_advanced= nrows_advanced,
     sGrid_advanced= sGrid_advanced
   )
+  set.panel()
   }
 
 }

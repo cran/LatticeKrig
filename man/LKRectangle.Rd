@@ -24,11 +24,11 @@
 \name{LKRectangle}
 \alias{LKRectangle}
 %- Also NEED an '\alias' for EACH other topic documented here.
-\title{Summary of the LKRectangle geometry for a standard two
-dimensional spatial domain.
+\title{Summary of the LKRectangle geometry for a standard
+two-dimensional spatial domain.
 }
 \description{
-The basic LatticeKrig model is for a  2-d spatial
+The basic LatticeKrig model is for a 2-d spatial
 domain and is identified by the geometry class
 LKRectangle. The lattices used in this case are equally spaced 
 regular grids that are nested and the default distance function
@@ -36,29 +36,29 @@ is standard Euclidean distance. The number of lattice points in
 the first level is NC inside the spatial domain and the subsequent
 levels decrease the lattice spacing by factors of 2.  The spatial
 autoregressive
-coefficients, referred to as the a.wght parameter(s) have several levels
+coefficients, referred to as the a.wght parameter(s), have several levels
 of detail depending on the
-stationarity and isotropy. In the simplest case a.wght is the central
-value, and should be greater than 4. Also the four nearest neighbors
-are take to be -1. In the most complicated \code{a.wght} can include all 8
+stationarity and isotropy. In the simplest case, a.wght is the central
+value and should be greater than 4. Also, the four nearest neighbors
+are taken to be -1. In the most complicated case, \code{a.wght} can include all 8
 nearest 
-neighbors can be specified differently at every lattice node. To be stable,
+neighbors and can be specified differently at every lattice node. To be stable,
 the sum of the 
 \code{a.wght} parameters for a node should be greater than zero. 
 }
 \details{
 Here is a simple and small three level example that sets up the LatticeKrig model
 for spatial estimation and prediction. It assumes a spatial domain with
-extent [-1,1] in the horizontal and [-1,1] in vertical and beginning 
-with 4 grid points in lowest level and with a default of 5 extra points
+extent [-1,1] in the horizontal and [-1,1] in the vertical, beginning 
+with 4 grid points in the lowest level and with a default of 5 extra points
 outside the domain for boundary corrections. The assumed SAR model defaults
-to a central value of 4.1 and the 4 nearest weights are -1. Defining the
-extent of the spatial domain explicitly was done to simplify the example. Typically
+to a central value of 4.1 and the 4 nearest-neighbor weights are -1. Defining the
+extent of the spatial domain explicitly was done to simplify the example. Typically,
 one just defines the domain to the minimum and maximum x and y locations 
-of the spatial data (and the locations can passed as the first argument 
-in the example below instead of finding ranges.) Note that does not mean
+of the spatial data (and the locations can be passed as the first argument 
+in the example below instead of finding ranges.) Note that this does not mean
 that the spatial locations
-fill out a rectangle and they do not need to regularly spaced. The \code{nu} parameter is a handy way to specify the relative weights given each level. For a larger numbers of levels this parameter is equivalent to the Matern smoothness parameter. 
+fill out a rectangle, and they do not need to be regularly spaced. The \code{nu} parameter is a handy way to specify the relative weights given to each level. For a larger number of levels this parameter is equivalent to the Matern smoothness parameter. 
 
 \strong{Setting up the LKinfo object.}
 
@@ -101,26 +101,26 @@ Lambda value:  NA
 }
 
 \strong{About the lattice}
-The number of nodes define the number of basis
+The number of nodes defines the number of basis
 functions and at first may seem a bit mysterious. 
-However at the first level we get 4 lattice points
+However, at the first level we get 4 lattice points
 with 5 extra boundary points added in the x
 direction amounting to 14 total and similarly 14
 in the y direction because it is exactly of the
-same size. The default is the the parameter NC
+same size. By default, the parameter NC
 determines the number of lattice points in the larger
 dimension and the smaller dimension is divided according 
-to the spacing from the longer dimension. For example if 
-the y extent was  [-1,.5] the number of lattice points 
+to the spacing from the longer dimension. For example, if 
+the y extent were [-1,.5], the lattice points 
 would be spaced according to 
 \preformatted{
 delta scalings: 0.6666667 0.3333333 0.1666667
 }
-Thus  \code{seq( -1,.5, 0.6666667 )} are the  (three) generated
-points  within the spatial domain,  and of course 5 would also added beyond each endpoint.
+Thus \code{seq( -1,.5, 0.6666667 )} are the (three) generated
+points within the spatial domain, and of course 5 would also be added beyond each endpoint.
 
-To query the LKinfo object this information is in the 
-\code{latticeInfo} component. E.g. the first set of lattice locations. 
+In the LKinfo object, this information is in the 
+\code{latticeInfo} component, e.g., the first set of lattice locations:
 \preformatted{
 LKinfo$latticeInfo$grid[[1]]
 $x
@@ -137,10 +137,10 @@ attr(,"class")
 [1] "gridList"
 }
 
-By default equal spacing of the lattice is assumed in the x and y
-directions. To change this use the optional \code{V} argument to scale
+By default, equal spacing of the lattice is assumed in the x and y
+directions. To change this, use the optional \code{V} argument to scale
 the coordinates. For example, to set 4 lattice points in both
-dimension for the above example:
+dimensions for the above example:
 \preformatted{
 sDomain2<- cbind( c(-1,1), c( -1, .5))
 LKinfo<- LKrigSetup(sDomain2, nlevel=3, NC=4,
@@ -155,42 +155,42 @@ print(LKinfo$latticeInfo$mx)
 [3,]   23   23
 }
 
-\strong{About the basis functions} With the lattice points defined the
+\strong{About the basis functions} With the lattice points defined, the
 default basis functions are radial Wendland functions centered at
 each point. The scaling of the basis functions is determined by the
 \code{overlap} and the \code{delta} values.
-In R code, if the lattice point is x0  at level l then the basis
+In R code, if the lattice point is x0 at level l, then the basis
 function evaluated at location x1 is 
 \preformatted{
 basisFunctionValue <- Wendland( rdist( x1,x0)/( delta[l]*overlap))
 }
 
-If V is included then  x1 is transformed as  \code{x1\%*\%solve(V)}
-before evaluating in the basis function. 
+If V is included, then x1 is transformed as  \code{x1\%*\%solve(V)}
+before evaluating the basis function. 
 
 \strong{About  \code{a.wght}} 
 
-For this geometry the basic form of awght is as a list with as many components as levels. However, the LKrigSetup function will reshape a scalar or vector argument in this this format. \code{a.wght} can take the following forms:
+For this geometry, the basic form of a.wght is a list with as many components as levels. However, the LKrigSetup function will reshape a scalar or vector argument into this format. \code{a.wght} can take the following forms:
 
-\strong{Scalar value: } In this case the value is used at all lattice points and at all levels in the SAR. Four nearest neighbors are set to -1. 
+\strong{Scalar value: } In this case, the value is used at all lattice points and at all levels in the SAR. Four nearest neighbors are set to -1. 
 
-\strong{List/vector of length \code{nlevel} } In this case separate values for the a.wght 
-will be used for the central SAR  value at each level.
+\strong{List/vector of length \code{nlevel} } In this case, separate values for the a.wght 
+will be used for the central SAR value at each level.
 
-\strong{List of vectors}  With a list of length \code{nlevel} and each
-component is a 9 element vector, the values in the vector correspond to
+\strong{List of vectors}  With a list of length \code{nlevel} where each
+component is a 9-element vector, the values in the vector correspond to
 the central lattice point and 8 nearest neighbors with the indexing:
 \preformatted{
       1 4 7
       2 5 8
       3 6 9
 }
-E.g. the 5 element is the center, 3  is the lower left hand
-corner etc. 
+E.g., the 5th element is the center, the 3rd is the lower left-hand
+corner, etc. 
 
 \strong{Non-stationary models}
 This is the nuclear option to handle a completely non-stationary correlation
-structure! In this case one specifies the models by passing prediction
+structure! In this case, one specifies the model by passing prediction
 objects for one or more of \code{sigma2.object}, \code{alphaObject} or 
 \code{a.wghtObject}. 
 }
@@ -226,7 +226,7 @@ Doug Nychka
   xg<- make.surface.grid(
         list(x=seq( -2,2,,80), y=seq( -2,2,,80)) )
   out<- LKrig.basis( xg, LKinfo)
-# basis functions 20, 26, 100  and 200
+# basis functions 20, 36, 100  and 200
   plot(   make.surface.grid( LKgrid[[1]] ) , 
                           pch=16, cex=.5)
   rect(sDomain[1,1],sDomain[1,2],
@@ -239,6 +239,6 @@ Doug Nychka
                                      add=TRUE)
   contour( as.surface(xg, out[,200]), col="blue4",
                                       add=TRUE)
-  title( "basis functions 20, 26, 100, 200")
+  title( "basis functions 20, 36, 100, 200")
 }
 \keyword{spatial}% __ONLY ONE__ keyword per line

@@ -31,10 +31,10 @@
 \alias{CubicBSpline}
 
 \title{
-Two dimensional radial  and tensor basis functions 
+Two-dimensional radial and tensor basis functions 
 }
 \description{
-Two dimensional radial basis and tensor functions that are used as the building
+Two-dimensional radial and tensor basis functions that are used as the building
 blocks for 
 the LatticeKrig multiresolution sparse basis matrices. 
 }
@@ -57,12 +57,12 @@ CubicBSpline(d)
 
 \arguments{
 
-\item{x1}{A  matrix of locations to evaluate the basis
-functions. Each row of \code{x1} is a location. For spherical distances these
+\item{x1}{A matrix of locations to evaluate the basis
+functions. Each row of \code{x1} is a location. For spherical distances, these
 locations are assumed to be in degrees. }
 
-\item{centers}{A  matrix specifying the basis function
-centers. For spherical distances these locations are assumed to be in degrees.}
+\item{centers}{A matrix specifying the basis function
+centers. For spherical distances, these locations are assumed to be in degrees.}
 
 \item{d}{A vector of distances.}
 
@@ -71,29 +71,29 @@ centers. For spherical distances these locations are assumed to be in degrees.}
 \item{max.points}{Maximum number of nonzero entries expected for the
 returned matrix.}
 
-\item{distance.type}{A text string indicate type distance to use
+\item{distance.type}{A text string indicating the type of distance to use
   	between spatial locations when evaluating the basis
   	functions. Default is "Euclidean". Other choices when
-  	locations are in degrees ( e.g. longitude and latitude) are "Chordal"
-  	and "GreatCircle" with the default units being miles. See Details below
+  	locations are in degrees ( e.g., longitude and latitude) are "Chordal"
+  	and "GreatCircle" with the default units being miles. See Details below for
   	how to change the radius that is used.}
 
 \item{mean.neighbor}{Average number of centers that are within delta
-of each x1 location. For centers on a regular grid this is often easy
+of each x1 location. For centers on a regular grid, this is often easy
 to estimate.}
 
 \item{BasisFunction}{  A function that will take a
 non-negative argument and be zero outside [0,1]. This is applied to distance(s)
 to generate the basis functions.  
 For tensor basis functions,
-the  function is applied to the distance components for each dimension.  }
+the function is applied to the distance components for each dimension.  }
 
 \item{verbose}{Print out debugging information if TRUE.}
 
 }
 \details{
 
-\strong{Radial.basis and Tensor.basis } These function finds the pairwise 
+\strong{Radial.basis and Tensor.basis } These functions find the pairwise 
 distances between the points x1 and
 centers and evaluates the function RadialBasisFunction at these
 distances scaled by delta. In most applications delta is constant, but
@@ -102,7 +102,7 @@ Wendland function is for 2 dimensions and smoothness order 2. See
 \code{WendlandFunction} for the polynomial form. This code has a very
 similar function to the fields function \code{wendland.cov}.
 
-In pseudo R code for delta a scalar \code{Radial.basis} with the Wendland 
+In pseudo R code, for delta a scalar, \code{Radial.basis} with the Wendland 
 "shape" evaluates as
 
 \preformatted{
@@ -116,13 +116,13 @@ and is comparable to
 The actual code uses a FORTRAN subroutine to search over distances
 less than delta and also returns the matrix in sparse format.
 
-	Part of the flexibility  in these function is to use different distance 
+	Part of the flexibility in these functions is to use different distance 
 	functions
-	(metrics). See help on \code{LKDistance} for the S4 method to find distance
+	(metrics). See the help on \code{LKrigDistance} for the S4 method to find distances
 	and 
-	\link{LKDist} for the lower level functions that actually do the work.  
-	To change the radius used for the spherical distances one add a \code{Radius}
-	attribute to the text string. For example to use kilometers for great circle 
+	\link{LKDist} for the lower-level functions that actually do the work.  
+	To change the radius used for the spherical distances, one can add a \code{Radius}
+	attribute to the text string. For example, to use kilometers for great circle 
 	distance ( R approximately 6371)
   
 \preformatted{
@@ -135,27 +135,27 @@ argument.
 
 
 
-The function \code{Tensor.basis} has similar function as the radial 
+The function \code{Tensor.basis} has a similar function to the radial 
 option. The main difference is that a slightly different distance function is 
-used to return the component distances for each dimension.  In pseudo R code
-for delta a scalar  and for just two dimensions  Tensor.basis  evaluates as
+used to return the component distances for each dimension.  In pseudo R code,
+for delta a scalar and for just two dimensions, Tensor.basis evaluates as
 
 \preformatted{
   BigD1<- rdist( x1[,1],centers[,1])
   BigD2<- rdist( x1[,2],centers[,2])
-  WendlandFunction(BigD1/basis.delta) *WendlandFunction(BigD1/basis.delta)
+  WendlandFunction(BigD1/basis.delta) *WendlandFunction(BigD2/basis.delta)
 }
 
-The  higher level function 
-\link{LKrig.basis} paired with an LKinfo object to define the centers 
+The higher-level function 
+\link{LKrig.basis} paired with an LKinfo object to define the centers, 
 returns a sparse matrix with the basis functions evaluated at a set of 
 locations. 
 
-If  \code{normalize = FALSE} in the LKinfo object then the basis functions are 
+If \code{normalize = FALSE} in the LKinfo object, then the basis functions are 
 evaluated exactly as described above. If 
-\code{normalize = TRUE} there is an additional set of weights that are computed
-so that the LatticeKrig model when viewed as 
-a Gaussian process has constant marginal variances. 
+\code{normalize = TRUE}, there is an additional set of weights that are computed
+so that the LatticeKrig model, when viewed as 
+a Gaussian process, has constant marginal variances. 
 
 \strong{WendlandFunction,    
 triWeight,
@@ -168,29 +168,36 @@ greater than one.
 }
 and zero otherwise. 
 
-\strong{triWeight} (\eqn{\phi(d)}) for \eqn{ d \le 1})
+\strong{triWeight} (\eqn{\phi(d)}) for \eqn{ d \le 1}
 \deqn{ 
 \phi(d) = (1 - d^2)^3 
 }
 
-\strong{CubicBSpline} (\eqn{\phi(d)}) for \eqn{ d \le 1})
+\strong{CubicBSpline} (\eqn{\phi(d)}) for \eqn{ d \le 1}
 
-A piecewise cubic polynomial over the  four intervals 
-\deqn{\{ [-1,-1/2],[-1/2,0],[0,-1/2],[1/2,1] \} }
-the individual cubic polynomials enforce zero boundary conditions for 
-the function, first and second derivaitves at 
--1 and 1 and continuity of the function, first and second derivatives at the
+A piecewise cubic polynomial over the four intervals 
+\deqn{\{ [-1,-1/2],[-1/2,0],[0,1/2],[1/2,1] \} } or  using the "knot" points
+\eqn{\{ -1,-1/2, 0, 1/2, 1\} }. 
+
+The individual cubic polynomials enforce zero boundary conditions for 
+the function, first and second derivatives at 
+-1 and 1, and continuity of the function, first and second derivatives at the
 three interior
-knot points (\eqn{\{} -1/2, 0, -1/2 \} )
+knot points (\eqn{\{ -1/2, 0, 1/2 \} }).
+
+Note: This choice of knots is different from the standard one of 
+\eqn{\{ -2,-1, 0, 1, 2 \} }  for B-Spline descriptionbut was done to follow the convention
+of the Wendland and other basis functions to have support over
+\eqn{[-1, 1]}. 
 
 }
 \value{
 
-For \code{Radial.basis} and \code{Tensor.basis}
+For \code{Radial.basis} and \code{Tensor.basis},
 a matrix in sparse format with number of
-rows equal to nrow(x1) and columns equal to nrow(center) and value are the
-basis functions evaluated at these combinations
-For \code{WendlandFunction} and \code{triweight} a vector with the values
+rows equal to nrow(x1) and columns equal to nrow(center), with values being the
+basis functions evaluated at these combinations.
+For \code{WendlandFunction} and \code{triWeight}, a vector with the values
 for this function. 
 
 }

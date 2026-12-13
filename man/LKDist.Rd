@@ -32,17 +32,17 @@
 
 %- Also NEED an '\alias' for EACH other topic documented here.
 \title{
-Find all  pairwise distances  within a 
+Find all pairwise distances within a 
 maximum distance.
 }
 \description{
 	These are the lower level functions to 
-	compute the distances among two sets of locations but being limited to 
-	distances less than a maximum threshold (see delta below ). These functions are useful for 
-	generating a sparse matrix on distances and evaluating a compactly supported function (such as the Wendland). The location - location method supports the distance metrics:
-	Euclidean, spherical, component-wise and Manhattan.
-	 \code{LKDistComponent} and  \code{LKDistComponentGrid} return the coordinate-wise distances and are
-	  useful for evaluating a tensor product basis functions. 
+	compute the distances between two sets of locations, limited to 
+	distances less than a maximum threshold (see \code{delta} below). These functions are useful for 
+	generating a sparse matrix of distances and evaluating a compactly supported function (such as the Wendland). The location-location method supports the distance metrics:
+	Euclidean, spherical, component-wise, and Manhattan.
+	 \code{LKDistComponents} and \code{LKDistGridComponents} return the coordinate-wise distances and are
+	  useful for evaluating tensor product basis functions. 
 }
 \usage{
 LKDist(x1, x2, delta, max.points = NULL, mean.neighbor = 50,
@@ -64,9 +64,9 @@ LKGridFindNmax(n1, max.points, mean.neighbor, delta, gridList)
 }
 
 \arguments{
-  \item{gridList}{A list with each component vector that specifies the
+  \item{gridList}{A list where each component is a vector that specifies the
   	grid points for an equally spaced grid. Can have class
-  	gridList. (See also help on gridlist).}	
+  	gridList. (See also the help on gridList.)}	
   \item{n1}{Number of rows of x1.}
  % \item{x}{A two column matrix giving longitude/ latitude locations on a
  %	 sphere.}
@@ -82,34 +82,34 @@ LKGridFindNmax(n1, max.points, mean.neighbor, delta, gridList)
 
 }
   \item{max.points}{
-  	Used for dynamically assigning matrix size this should be larger than  the total number of pairwise distances less than delta. 
+  	Used for dynamically assigning matrix size; this should be larger than the total number of pairwise distances less than delta. 
 }
   \item{mean.neighbor}{
-  	Used for dynamically assigning matrix size this is the average number of 
-  	points that are less that delta in distance to the \code{x1} locations.
+  	Used for dynamically assigning matrix size; this is the average number of 
+  	points that are less than delta in distance to the \code{x1} locations.
 }
 \item{periodic}{A logical vector with length ncol( x1). If a 
-	component is TRUE then that dimension is treated as periodic.}
+	component is TRUE, then that dimension is treated as periodic.}
   \item{distance.type}{
-  	A text string either "Euclidean", "GreatCircle", "Chordal", "Manhattan".
+  	A text string: one of "Euclidean", "GreatCircle", "Chordal", or "Manhattan".
 }  	
 %  \item{components}{ If TRUE the components of distance are returned for each %coordinate separately. (But all components must be less than \code{delta} )
 %}
   
 }
 \value{
-	\strong{LKDist} and \strong{LKDistGrid} a list representing a sparse matrix in spind format.
+	\strong{LKDist} and \strong{LKDistGrid}: a list representing a sparse matrix in spind format.
 	
-	\strong{LKDistComponent} and\strong{LKDistGridComponent} a list representing a sparse matrix  using the  spind format except the \code{ra} component is now a matrix.  The columns of ra 
-	being the individual distances for each coordinate. 
+	\strong{LKDistComponents} and \strong{LKDistGridComponents}: a list representing a sparse matrix using the spind format, except that the \code{ra} component is now a matrix. The columns of \code{ra} 
+	are the individual distances for each coordinate. 
 	 
-	\strong{directionCosine} a matrix where rows index the different points and 
+	\strong{directionCosine}: a matrix where rows index the different points and 
 	columns index x,y,z.
 	
 	\strong{LKGridFindNmax} returns the maximum number of nonzero elements expected in a pairwise distance matrix. 
 	
-	\strong{LKGridFindNmax} checks that the calling arguments are 
-	compatible with the  pairwise distance computation. 
+	\strong{LKGridCheck} checks that the calling arguments are 
+	compatible with the pairwise distance computation. 
 	
 }
 

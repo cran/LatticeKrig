@@ -29,8 +29,8 @@
 \title{Geometries to represent 
 	2-d and 3-d spherical data. 
 }
-\description{These models include  a completely spherical geometry based on
-a nearly regular node layout on the sphere. Also a simpler and perhaps more
+\description{These models include a completely spherical geometry based on
+a nearly regular node layout on the sphere. Also, simpler and perhaps more
 efficient 
   versions are implemented where the first coordinate is 
 	periodic in the interval [0,360] and the remaining coordinates are regular
@@ -38,22 +38,22 @@ efficient
 	This might be used to approximate a section of spherical data that excludes
 	the 
 	polar caps. These approximations are useful because one can take advantage of
-	faster methods based on rectangular grids rather the more complex grids on a
+	faster methods based on rectangular grids rather than the more complex grids on a
 	sphere. The disadvantage is that the mapping from these coordinates to the
 	sphere is distorted as one gets close to the poles. 
   }
 \section{Details}{
 		These geometries are specified with the \code{LKGeometry} argument either in 
-		LKrigSetup or LatticeKrig. The first coordinate is longitude either from
+		LKrigSetup or LatticeKrig. The first coordinate is longitude, either from
 		[0,360]
 		or [-180,180] and the second is latitude [-90, 90].
 		
 		They each have the four specific methods: \code{LKrigLatticeCenters},
-		\code{LKrigSAR}, \code{LKrigSetupLattice}, \code{setDefaultsLKinfo}
+		\code{LKrigSAR}, \code{LKrigSetupLattice}, \code{setDefaultsLKinfo},
 		and the source code is consolidated in the source files ModelRing.R and 
 		ModelCylinder.R in the R sub-directory of this package source. For the
-		spherical grid the
-		a.wght is handled a but differently please read the note below.
+		spherical grid, the
+		a.wght is handled a bit differently; please read the note below.
 		
 		\bold{\code{LKSphere}} Recall that the core of the LatticeKrig model is the
 		placement of
@@ -69,14 +69,14 @@ efficient
 		generate a finer
 		set
 		of points by subdividing each triangular face into 4 new triangles. The 
-		three new mid
-		points
+		three new
+		midpoints
 		from the subdivision are added to the previous nodes to give the new level
 		of resolution.
 		The
-		triangles tend to roughly equilateral and so the nodes will tend to be 
+		triangles tend to be roughly equilateral, so the nodes will tend to be 
 		roughly equally
-		spaced. This regularly improves for the finer generations of triangles,
+		spaced. This regularity improves for the finer generations of triangles;
 		however,
 		the 12 original nodes from the icosahedron will have 5 nearest neighbors 
 		rather than 6. 
@@ -88,37 +88,37 @@ efficient
 		\strong{NOTE:} Because the distances between nodes are not perfectly 
 		equally spaced
 		and nearest neighbors
-		can be either 5 or 6 some adjustment is made to the
+		can be either 5 or 6, some adjustment is made to the
 		weights when forming the SAR matrix. The net result is that it makes more 
 		sense to have the off
 		diagonal rows sum to 1 and so 
 		\strong{ a.wght must be greater than 1.0 } for a stationary model.                
 		
 		See the help file on 
-		\code{link{IcosahedronFaces}} for code on visualizing these. The first 12 
+		\code{\link{IcosahedronFaces}} for code on visualizing these. The first 12 
 		centers will
 		have 5
-		close neighbors and remaining centers will have 6. Currently the SAR 
+		close neighbors and the remaining centers will have 6. Currently, the SAR 
 		weights are
 		roughly equal
 		among
 		all the neighbors but are adjusted so that a locally linear function will 
 		be in the
-		"null" space of these weights. For each node the neighbors are projected 
+		"null" space of these weights. For each node, the neighbors are projected 
 		onto the tangent
 		plane to the sphere at this node location. Now consider a linear function 
 		on the coordinates
-		in this tangent plane. The idea is to find  weights applied to the 
+		in this tangent plane. The idea is to find weights applied to the 
 		neighbors that will give
 		a perfect linear prediction for the value at the node. The negatives of 
 		these values are
-		used as the SAR weights. Specifically let \eqn{w_k} be the weights and 
+		used as the SAR weights. Specifically, let \eqn{w_k} be the weights and 
 		\eqn{Y_k} the values of the
-		field at the these locations, and \eqn{Y_0} the value at the node.  
-		Then by construction
+		field at these locations, and \eqn{Y_0} the value at the node.  
+		Then, by construction,
 \deqn{ Y_0 - sum w_k Y_k  = 0 }
                 for any field that is linear in the tangent plane to the node. 
-                Specifically in the function
+                Specifically, in the function
 		\code{LKrigSAR.LKSphere} the weights follow the code fragment
 		
 		\preformatted{
@@ -137,32 +137,32 @@ efficient
 		 and \code{-W} the weights used in the SAR.
 		 
 		
-		The basis functions have their 
-		default as using great circle distance to determine the values between 
+		The basis functions by 
+		default use great circle distance to determine the values between 
 		the center and
 		other
 		points. See \link{Radial.basis} for an example of the basis functions. 
-		Because the distances between centers are not equal some adjustment is made
+		Because the distances between centers are not equal, some adjustment is made
 		to the
-		\code{delta} parameter for the basis function support. Currently the number
+		\code{delta} parameter for the basis function support. Currently, the number
 		of basis functions in
-		each level are  
+		each level is  
 		\tabular{lrrrrrrrr}{
 	  Level \tab   1 \tab     2   \tab   3  \tab    4  \tab    5  \tab
 	  6   \tab   7   \tab   8 \cr
     Number Basis functions \tab  12 \tab    42 \tab   162 \tab   642 \tab 
     2562 \tab 10242  \tab 40962 \tab 163842 \cr
       }
-So if \code{startingLevel=2} and \code{nlevel=3} there will be a total of 
+So if \code{startingLevel=2} and \code{nlevel=3}, there will be a total of 
 \code{42 + 162 + 642 = 846}
 basis functions in the model if the spatial domain includes the entire sphere. 
 		
 		\bold{\code{LKRing}}
 		This model follows the Mercator projection for a sphere where 
-		longitude and latitude are treated as Euclidean coordinates except that 
+		longitude and latitude are treated as Euclidean coordinates, except that 
 		longitude is periodic. So the actual coordinates represent the surface of 
-		 cylinder which is one way of visualizing the Mercator projection. 
-		To keep things simple the first coordinate is 
+		 a cylinder, which is one way of visualizing the Mercator projection. 
+		To keep things simple, the first coordinate is 
 		essentially hardwired to be in the scale of degrees (sorry for all you 
 		fans of radians)
 		and wrapping 
@@ -172,29 +172,29 @@ basis functions in the model if the spatial domain includes the entire sphere.
 		geometry to be comparable in spatial scale to degrees (use the \code{V}
 		argument in LKrigSetup). However, if the second coordinate can be 
 		interpreted as a
-		latitude it
+		latitude, it
 		is often reasonable to assume the spatial scales are the same in these 
 		two coordinates. 
 		
-		Note this geometry can also be used to represent an equatorial section of 
+		Note that this geometry can also be used to represent an equatorial section of 
 		a spherical
 		volume.
-		Here the first coordinate is longitude but the second can be 
+		Here the first coordinate is longitude, but the second can be 
 		interpreted as a radius from the sphere's center. 
-		This is a case where care needs to taken to scale the radial component to 
+		This is a case where care needs to be taken to scale the radial component to 
 		make sense with
 		the degrees in the first.  
 		
 		\bold{\code{LKCylinder}}
-		This is just the three dimensional extension of LKRing
+		This is just the three-dimensional extension of LKRing
 		with the first coordinate being periodic in (0,360) and the
-		remaining two treated as Euclidean	
+		remaining two treated as Euclidean.	
 	
 	The periodicity in the first coordinate is implemented in two places. 
-	First in setting up the spatial autoregression (SAR) weights, the weights
-	reflect the wrapping. Second in finding distances between coordinates the
-	nodes in the lattice has the first coordinate tagged as being periodic. 
-	Specifically in LKrigSetupLattice the gridList for each lattice has an 
+	First, in setting up the spatial autoregression (SAR) weights, the weights
+	reflect the wrapping. Second, in finding distances between coordinates, the
+	nodes in the lattice have the first coordinate tagged as being periodic. 
+	Specifically, in LKrigSetupLattice the gridList for each lattice has an 
 	attribute vector that
 	indicates which coordinates are periodic. This information is used in 
 	the distance function
@@ -209,14 +209,14 @@ basis functions in the model if the spatial domain includes the entire sphere.
 	by simple
 	arithmetic
 	and indexing.  Because these two geometries have regular 
-	lattice spacings is it useful to exploit this. 
+	lattice spacings, it is useful to exploit this. 
 	See \code{ \link{LKrigDistance}}
 	for more details about the distance function. 
 	
 	Finally, we note that for just patches of the sphere one can use the usual
 	LKRectangle geometry and change the distance function to either chordal or 
 	great circle distance. This gives a different approach to dealing with the
-	inherent curvature but will be awkward as the domain is close to the poles. 
+	inherent curvature but will be awkward when the domain is close to the poles. 
 			
 	}
 	

@@ -37,7 +37,7 @@
 \docType{data}
 \title{Data examples for the LatticeKrig Vignette}
 \description{
-Data sets used for  the R scripts in the vignette
+Data sets used for the R scripts in the vignette.
  }
  \usage{
  data(EquatorData)

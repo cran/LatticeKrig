@@ -23,9 +23,16 @@
 ##END HEADER
 
 LatticeKrigEasyDefaults<- function( argList,nlevel,x){
+  
+  
+## logic in this function is that argments that have not been given defaults 
+#  yet are null and will be assigned values after this function. 
+#  e.g. LK geometry or the basis function type. 
+  
 	  if( is.null(argList$LKGeometry) ){
                 xDimension<- ncol( x)
-                argList$LKGeometry<- c( "LKInterval", "LKRectangle", "LKBox")[xDimension]
+                argList$LKGeometry<- 
+                  c( "LKInterval", "LKRectangle", "LKBox")[xDimension]
                 NC<- argList$NC      
                 if( is.null(NC)){
                   N<- nrow(x)
@@ -33,7 +40,8 @@ LatticeKrigEasyDefaults<- function( argList,nlevel,x){
                   NCtest<-  (N/a)^( 1/xDimension)            
 
                   argList$NC<- round(max(4, NCtest ))
-              }
+                }
+                
 #                  
 # This is a convenient function to hard wire good  default choices for 
 # some of the more common models and where the 
@@ -44,33 +52,38 @@ LatticeKrigEasyDefaults<- function( argList,nlevel,x){
                 #  gives a basis size that is at least the number of observations.
                 # Note that if NC.buffer is not zero this can still add quite few extra basis function 
                 # outside the domain. 
-
+                
                 if( is.null(argList$a.wght)){
-              	  # a thinplate spline-like a.wght
+                  # a thinplate spline-like a.wght
                   argList$a.wght<- 2*xDimension +.01
                 }
                 if( is.null(argList$nu)){
-                	argList$nu<-1
-                	}
+                  argList$nu<-1
+                }
 	  }
   #
   # make sure overlap is 2.0 for cubic spline tensor basis
   # but don't mess with this  related arguments if they are passed 
-              EuclideanModel<- is.element( argList$LKGeometry,
-                                   c("LKInterval", "LKRectangle", "LKBox" )) 
-              if(EuclideanModel ){
-              #
-              if( !is.null(argList$BasisFunction) ) {
-                if( argList$BasisFunction == "CubicBSpline" &
-                    is.null(argList$overlap ))
-              argList$overlap<- 2.0
-              #
-              if( is.null(argList$BasisType) ){
-                argList$BasisType<-"tensor"
-              }
-              #
-              }
-              }
+  EuclideanModel<- is.element( argList$LKGeometry,
+                               c("LKInterval", "LKRectangle", "LKBox" )) 
+  
+  if(EuclideanModel & !is.null(argList$BasisFunction) ){
+    #
+    if( argList$BasisFunction == "CubicBSpline"){
+      
+      if( is.null(argList$overlap )) {
+        argList$overlap<- 2.0
+      }
+#
+if( is.null(argList$BasisType) ){
+  argList$BasisType<-"Tensor"
+}
+#
+if( is.null(argList$normalize)){
+  argList$normalize<- FALSE
+}
+    }
+  }
               
               #
               return( argList)

@@ -35,10 +35,10 @@
 \title{Method for including default information in the LKinfo object.
 %%  ~~function to do ... ~~
 }
-\description{This  method is used to define the various parts of the 
+\description{This method is used to define the various parts of the 
 	LatticeKrig model by including specific components in the LKinfo object. 
 	The specific instance of the function that is used depends on the
-	geometry that has been specified. Typically one would would not need
+	geometry that has been specified. Typically, one would not need
 	to use this
     method for a new geometry. 
 %%  ~~ A concise (1-5 lines) description of what the function does. ~~
@@ -64,36 +64,36 @@ setDefaultsLKinfo(object, ...)
 }
 }
 \details{
-	This method is used to include some default settings or components  in the
-	 LKinfo  
+	This method is used to include some default settings or components in the
+	 LKinfo
 	object and is called from \code{LKrigSetup} with the initial (or partial)
 	LKinfo list
 	that is formed from the
 	information passed by the user to LKrigSetup.
 	
-	In creating a new geometry this method is not required but can be used to 
+	In creating a new geometry, this method is not required but can be used to 
 	include convenient default values and also some checks on the arguments
-	passed to  LKrigSetup.
+	passed to LKrigSetup.
 	Often there are several arguments for a geometry that make sense to set 
 	to simplify the use or
 	to avoid bad things from happening elsewhere ... . 
 	
-	For the LKRing geometry the defaults values follow the logic:
+	For the LKRing geometry, the default values follow the logic:
 \itemize{	
-	\item alpha set to  1.0 if not specified and nlevel is 1 
+	\item alpha set to 1.0 if not specified and nlevel is 1 
 	
 	\item a.wght set to 4.01 if not specified. 
 	
      \item the fixed part of the model (fixedFunction) uses the function 
-     LKrigPeriodicFixedFunction which insures the first component is periodic.
+     LKrigPeriodicFixedFunction which ensures the first component is periodic.
 
-     \item the transformation matrix, V has the default  diag( c(1,1)). Also 
+     \item the transformation matrix, V, has the default diag( c(1,1)). Also 
      in this
-	function if V[1,1] is not 1 then an error is given.
+	function if V[1,1] is not 1, then an error is given.
 	}
-	 	For the LKSphere geometry the defaults values follow the logic:
+	 	For the LKSphere geometry, the default values follow the logic:
 \itemize{	
-	\item alpha set to  1.0 if not specified and nlevel is 1 
+	\item alpha set to 1.0 if not specified and nlevel is 1 
 	
 	\item a.wght set to 6.01 if not specified. 
 	

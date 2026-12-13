@@ -28,7 +28,7 @@
 \description{
 This is a sample of 50 (x,y) ordered pairs: the x values are in sorted order,
 drawn from the interval [0,1]. The smallest x value is exactly 0, and the largest is exactly 1.
-The y values are the function y=9*x*(1-x)^3 evaluated at each x value, with a small measurement error (normal with mean 0, standard deviation 0.01) added on.
+The y values are the function y=9*x*(1-x)^3 evaluated at each x value, with a small measurement error (normal with mean 0 and standard deviation 0.01) added.
 }
 \usage{
  data(KrigingExampleData)
@@ -45,7 +45,7 @@ save( KrigingExampleData, file="KrigingExampleData.rda")
 }
 
 }
-\format{The data in \code{KrigingExampleData} is listed in two vectors, \code{x} and \code{y}.}
+\format{The data in \code{KrigingExampleData} are stored as two vectors, \code{x} and \code{y}.}
 \examples{
 \dontrun{
 data(KrigingExampleData)

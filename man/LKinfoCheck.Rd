@@ -36,7 +36,7 @@ returned by LKrigSetup. One benefit is that it checks for the essential
 components in each of the parts of the LKinfo object. 
 Currently there is only a default method supplied. 
 
-Here is an example of how the checks work
+Here is an example of how the checks work:
 \preformatted{
 	LKinfo<- LKrigSetup( cbind(c(0,1)), LKGeometry="LKInterval",
     a.wght=5, nlevel=2, nu=1.5, NC=4)
@@ -58,13 +58,13 @@ LKinfoCheck(object, ...)
   	An LKinfo object to be checked.
 }
   \item{\dots}{
-  	Additional arguments to method. 
+  	Additional arguments to the method. 
 }
 }
 
 \value{
 There is no returned value. The benefit is the side effect of
-an error message  and a "stop if the are problems in the LKinfo object. 
+an error message and a "stop" if there are problems in the LKinfo object. 
 }
 
 \author{

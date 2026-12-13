@@ -35,10 +35,10 @@
 \alias{LKDefaultVarNames}
 
 \title{
-Internal functions for LatticeKrig package. 
+Internal functions for the LatticeKrig package. 
 }
 \description{
-Some internal functions for \code{\link{LKrig}} that estimate  the 
+Some internal functions for \code{\link{LKrig}} that estimate the 
 coefficients of the basis functions and compute the likelihood.
 }
 \usage{
@@ -54,10 +54,10 @@ LKDefaultVarNames(A, tag)
 %- maybe also 'usage' for other objects documented here.
 \arguments{
   \item{A}{A matrix to add column names if not present.}
-  \item{collapseFixedEffect}{If FALSE estimate fixed effects
+  \item{collapseFixedEffect}{If FALSE, estimate fixed effects
             separately for each replicated data set. }
-  \item{grid.list}{The grid for evaluating surface}
-  \item{GCholesky}{SPAM cholesky decomposition of the "G" matrix.}
+  \item{grid.list}{The grid for evaluating the surface.}
+  \item{GCholesky}{SPAM Cholesky decomposition of the "G" matrix.}
 
   \item{iseed}{Random seed used to generate the Monte Carlo
    samples. Keep the same to compare results with mKrig and also for
@@ -71,7 +71,7 @@ LKDefaultVarNames(A, tag)
 
 %  \item{Mc}{Cholesky decomposition of regression matrix.}
 
-  \item{NtrA}{Number of Monte Carlo samples to estimate trace. Default
+  \item{NtrA}{Number of Monte Carlo samples to estimate the trace. Default
   is 20 in LKrig.}
   
   \item{nObs}{Number of observations.}
@@ -87,21 +87,21 @@ LKDefaultVarNames(A, tag)
 %   \item{residuals}{Residuals from fitting spatial process.}
    
    \item{tag}{Text string to use as the column name. This will be followed 
-   1, 2, ... for the names. E.g. X1 X2 X3. Default value will be the 
+   by 1, 2, ... for the names. E.g., X1 X2 X3. Default value will be the 
    name of A. }
 
-\item{verbose}{If TRUE intermediate debugging information is printed.}
+\item{verbose}{If TRUE, intermediate debugging information is printed.}
    
 \item{weights}{A vector that is proportional to the reciprocal
-  variances of the errors. I.e. errors are assumed to be uncorrelated
+  variances of the errors. I.e., errors are assumed to be uncorrelated
   with variances tau^2/weights. }
   
-\item{wU}{Weighted U matrix the fixed part of the model.}
-\item{wX}{Weighted X matrix (in spam format) related to nonparametric 
-(stochastic) part of 
+\item{wU}{Weighted U matrix for the fixed part of the model.}
+\item{wX}{Weighted X matrix (in spam format) related to the nonparametric 
+(stochastic) part of the 
 model. Here weights refer to the sqrt(weights).
 	
-	NOTE: predicted values are  U\%*\%d.coef + X\%*\%c.coef
+	NOTE: predicted values are U\%*\%d.coef + X\%*\%c.coef
 	
 	}
 	
@@ -110,35 +110,35 @@ model. Here weights refer to the sqrt(weights).
   
 
   \item{ZGrid}{A list or array with the covariates on the same grid as that
-  specified by the  grid.list argument. }
+  specified by the grid.list argument. }
 
 }
 \details{
 
-The LatticeKrig article can be used as a reference for the matrix computations
+The LatticeKrig article can be used as a reference for the matrix computations,
 and the G matrix from those formulas figures prominently. The GCholesky object
-in these functions is the cholesky decomposition of this matrix. For
-compatibility with older version of this package this object may also be named
-as \code{Mc} ( Cholesky of the M  matrix) but the user should not identify this
-M with that in the article. Ideally all coding using Mc should be changed
+in these functions is the Cholesky decomposition of this matrix. For
+compatibility with older versions of this package, this object may also be named
+as \code{Mc} ( Cholesky of the M matrix), but the user should not identify this
+M with that in the article. Ideally, all code using Mc should be changed
 to GCholesky.
 
-\code{createLKrigObject} Based on the arguments passed into LKrig forms the
+\code{createLKrigObject} Based on the arguments passed into LKrig, forms the
 prototype LKrig object. This object is added to as one computes additional 
-steps in the LKrig function. The Names argument in the call is awkward device 
-to pass the names of the original x, Z and U objects when substitued these 
-names are used as the default prefixs for column names of these matrices. 
+steps in the LKrig function. The Names argument in the call is an awkward device 
+to pass the names of the original x, Z, and U objects; when substituted, these 
+names are used as the default prefixes for column names of these matrices. 
 	
-\code{LKrigMakewU} and \code{LKrigMakewX}  construct the weighted U and X 
+\code{LKrigMakewU} and \code{LKrigMakewX} construct the weighted U and X 
 matrices from what is passed. In the case of observations that are point 
-locations wU is found the weights and using the fixedFunction and wX is 
+locations, wU is found from the weights and the fixedFunction, and wX is 
 found from the weights and the multi-resolution basis functions. Note that X
 and wX are assumed to be in spam sparse matrix format. 
 
-\code{LKrig.coef} and \code{LKrig.lnPlike} are two low level functions
+\code{LKrig.coef} and \code{LKrig.lnPlike} are two low-level functions
 to find the basis function coefficients and to evaluate the
 likelihood. The coefficients (\code{c.mKrig}) are also found because
-they provide for shortcut formulas for the standard errors and MLE
+they provide shortcut formulas for the standard errors and MLE
 estimates.  These coefficients are identical to the basis coefficients
 (\code{c.coef}) found for usual Kriging in the mKrig
 function. \code{LKrig.lnPlike} also finds the profile MLE of tau and
@@ -147,12 +147,12 @@ sigma2 given a fixed value for lambda (and \code{alpha} and
 how these functions are used.
 
 \code{LKrig.traceA} finds an estimate of the effective degrees of
-freedom of the smoothing matrix based a simple Monte Carlo scheme. The
+freedom of the smoothing matrix based on a simple Monte Carlo scheme. The
 smoothing matrix A is the matrix for fixed covariance parameters so
 that y.hat = A y, where y.hat are the predicted values at the data
 locations.  trace(A) is the effective degrees of freedom.  If e are
-iid N(0,1) then the expected value of t(e)\% * \% A \% * \% e is equal
-to the trace of A. This is the basis for estimating the trace and the
+iid N(0,1), then the expected value of t(e)\% * \% A \% * \% e is equal
+to the trace of A. This is the basis for estimating the trace, and the
 standard error for this estimate is based on \code{NtrA} independent
 samples.
  
@@ -162,19 +162,19 @@ function \code{dfind3d} is currently not used but is intended for
 future use to determine chordal distance between points on a sphere or
 cylinder.
 
-\code{LKrigDefaultFixedFunction} Is called to construct the fixed part of the 
+\code{LKrigDefaultFixedFunction} is called to construct the fixed part of the 
 spatial model. The default is a polynomial of degree (m-1).
 
-\code{LKDefaultVarNames} A handyfunction to create  some simple column 
-names to a matrix if they are missing. This is used so that the tables of 
+\code{LKDefaultVarNames} A handy function to create some simple column 
+names for a matrix if they are missing. This is used so that the tables of 
 parameter estimates will have labels. 
 }
 \value{
 \describe{
-\item{LKrig.coef}{a list with components d.coef the coefficients of
-the spatial drift and for covariates (Z) and c.coef the basis function
+\item{LKrig.coef}{a list with components d.coef, the coefficients of
+the spatial drift and for covariates (Z), and c.coef, the basis function
 coefficients. The logical vector ind.drift from the LKrig object
-indicates with components of d.coef are associated with the polynomial
+indicates which components of d.coef are associated with the polynomial
 spatial drift and which are other fixed spatial covariates.}
 
 \item{LKrig.lnPlike}{has the components:}
@@ -195,15 +195,15 @@ and a.wght}
 
 
 \item{LKrigDefaultFixedFunction}{A matrix with dimension nrow(x) and columns
-of the number of polynomial terms  and the number of columns of Z if given.}
+of the number of polynomial terms and the number of columns of Z if given.}
 \item{LKDefaultVarNames}{The original column names 
-( e.g. the result of \code{colnames(A)} ) or some simple choices filled in. }
+( e.g., the result of \code{colnames(A)} ) or some simple choices filled in. }
 }
 }
 \references{
 Nychka, D., Bandyopadhyay, S., Hammerling, D., Lindgren, F., & Sain, S. (2015).
 A multi-resolution Gaussian process model for the analysis of large spatial 
-datasets.{Journal of Computational and Graphical Statistics}, 24(2), 579-599.
+datasets. \emph{Journal of Computational and Graphical Statistics}, 24(2), 579-599.
 }
 \author{
 Doug Nychka

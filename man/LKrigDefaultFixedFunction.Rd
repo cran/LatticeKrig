@@ -27,9 +27,9 @@
 \alias{LKrigPeriodicFixedFunction}
 \alias{predictLKrigFixedFunction}
 \title{
-Creates fixed part of spatial model.
+Creates the fixed part of the spatial model.
 }
-\description{Creates matrix of low order polynomial in the spatial
+\description{Creates a matrix of a low-order polynomial in the spatial
 coordinates and adds any other spatial covariates that are part of
 the linear model.}
 
@@ -43,21 +43,21 @@ collapseFixedEffect = FALSE)
 
 \arguments{
 
-\item{collapseFixedEffect}{If FALSE the fixed part of the model is found separately for each replicated data set. If TRUE the estimate is polled across replicates.}
+\item{collapseFixedEffect}{If FALSE, the fixed part of the model is found separately for each replicated data set. If TRUE, the estimate is pooled across replicates.}
  
-\item{drop.Z}{If TRUE only spatial drift is evaluated the contribution for covariates
+\item{drop.Z}{If TRUE, only the spatial drift is evaluated; the contribution for covariates
 is omitted.}
 
 \item{distance.type}{The distance metric. See the entry in
 \code{LKrig} for details.}
  
 \item{m}{The order of the polynomial. Following the convention for
-splines the polynomial will have maximum order (m-1). Throughout LKrig
-m==2 is the default giving a linear polynomial.}
+splines, the polynomial will have maximum order (m-1). Throughout LKrig,
+m==2 is the default, giving a linear polynomial.}
 
-\item{object}{A LKrig object.}
+\item{object}{An LKrig object.}
 
-\item{x}{ A 2 column matrix of 2-d locations to evaluate the
+\item{x}{ A 2-column matrix of 2-d locations to evaluate the
    polynomial.}
 
 \item{xnew}{Locations for predictions.}
@@ -70,24 +70,24 @@ m==2 is the default giving a linear polynomial.}
 \details{
 
 \strong{LKrigDefaultFixedFunction} This function creates the regression matrix for the 
-fixed part of the spatial model. The default is a low order polynomial regression matrix 
+fixed part of the spatial model. The default is a low-order polynomial regression matrix 
 of degree m-1. To this matrix are bound as columns any covariates passed as Z. 
-Typically one would not need to modify this function. 
-For more exotic fixed part models one can specify create and then specify a different 
-function. See LKrig.setup and LKrig. NOTE: If the argument for this function is passed as NULL
+Typically, one would not need to modify this function. 
+For more exotic fixed part models, one can create and then specify a different 
+function. See LKrigSetup and LKrig. NOTE: If the argument for this function is passed as NULL,
 then the subsequent computations do not include a fixed part in the model.
 
-\strong{LKrigDefaultFixedFunction} This is same as LKrigDefaultFixedFunction except the first coordinate is ignored. i.e. it is assumed to be periodic so adding a polynomial does not make sense.
+\strong{LKrigPeriodicFixedFunction} This is the same as LKrigDefaultFixedFunction except that the first coordinate is ignored, i.e., it is assumed to be periodic, so adding a polynomial does not make sense.
 
 \strong{predictLKrigFixedFunction}
-This function is simple, but is introduced to make the code modular and
+This function is simple but is introduced to make the code modular and
 to handle the case for cylindrical geometry where only latitude should
 have a spatial term (to preserve periodicity in longitude).
 }
 
 \value{
 A matrix where rows index the locations and columns are the different
-spatial polynomial and covariates. 
+spatial polynomial terms and covariates. 
 }
 
 \author{

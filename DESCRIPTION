@@ -1,6 +1,6 @@
 Package: LatticeKrig
-Version: 9.4.1
-Date: 2026-05-29
+Version: 9.5.1
+Date: 2026-12-13
 Title: Multi-Resolution Kriging Based on Markov Random Fields
 Authors@R: c( 
             person("Douglas", "Nychka", role = c("aut", "cre"),
@@ -50,7 +50,9 @@ License: GPL (>= 2)
 URL: https://www.r-project.org
 Depends: R (>= 4.0.0), methods, spam, spam64, fftwtools, fields (>=
         9.9), viridisLite
-Packaged: 2026-05-29 19:01:19 UTC; nychka@mines.edu
+Suggests: rhdf5
+biocViews:
+Packaged: 2026-12-13 14:46:07 UTC; nychka@mines.edu
 NeedsCompilation: yes
 Author: Douglas Nychka [aut, cre],
   Dorit Hammerling [aut],
@@ -60,4 +62,4 @@ Author: Douglas Nychka [aut, cre],
   Matthew Iverson [aut],
   Antony Sikorski [aut]
 Repository: CRAN
-Date/Publication: 2026-05-30 15:00:02 UTC
+Date/Publication: 2026-12-13 15:50:09 UTC

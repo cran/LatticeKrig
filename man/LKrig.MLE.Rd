@@ -33,8 +33,8 @@
 %- Also NEED an '\alias' for EACH other topic documented here.
 \title{Functions to search over covariance parameters in the LatticeKrig model.}
 \description{
-Given a list of different covariance parameters for the Lattice Krig
-covariance model this function computes the likelihood or a profiled
+Given a list of different covariance parameters for the LatticeKrig
+covariance model, this function computes the likelihood or a profiled
 version (over lambda) and approximates a generalized cross-validation
 function at each of the parameter settings. This is an experimental
 function that has been productively used with a Latin hypercube design
@@ -68,24 +68,24 @@ Awght2Omega (Awght, LKinfo)
 }
 \arguments{
 \item{Awght}{Value of Awght parameter to convert to omega form}
-\item{capture.env}{The environment to save to the likelihood evaluation to the 
+\item{capture.env}{The environment in which to save the likelihood evaluations to the 
 object \code{capture.evaluations}. }
 
 
 \item{lambda.profile}{ A logical value controlling whether the
- likelihood is maximized over lambda.  For LKrigFindLambda if TRUE the
+ likelihood is maximized over lambda.  For LKrigFindLambda, if TRUE, the
  likelihood is maximized over lambda at the covariance values in
- LKinfo and if FALSE the likelihood is just evaluated at LKinfo
- including the lambda value in this list.  For LKrig.MLE if TRUE for
+ LKinfo, and if FALSE, the likelihood is just evaluated at LKinfo
+ including the lambda value in this list.  For LKrig.MLE, if TRUE, for
  each set of parameters in par.grid the value of lambda is found that
- maximizes the likelihood.  In this case the llambda value is the
- starting value for the optimizer. If llammbda[k] is NA then the
+ maximizes the likelihood.  In this case, the llambda value is the
+ starting value for the optimizer. If llambda[k] is NA, then the
  lambda value found from the k-1 maximization is used as a starting
  value for the k step. (In the source code this is
- \code{llambda.opt}.) Of course this only makes sense if the other
+ \code{llambda.opt}.) Of course, this only makes sense if the other
  parameters are ordered so that the results for k-1 make sense as a
- lambda starting value for k.  If FALSE the likelihood is evaluated
- for the covariance parameters at the kth positions in the par.grid
+ lambda starting value for k.  If FALSE, the likelihood is evaluated
+ for the covariance parameters at the kth position in the par.grid
  list including lambda.}
 
 \item{LKinfo}{ An LKinfo object that specifies the LatticeKrig
@@ -93,7 +93,7 @@ covariance. Usually this is obtained by a call to \code{LKrigSetup}
 or as the component LKinfo from the LKrig object.  The search
 sequentially replaces the alpha and a.wght arguments in this list by
 the values in par.grid but leaves everything else the same. If
-par.grid is not passed the parameter values in LKinfo are used to
+par.grid is not passed, the parameter values in LKinfo are used to
 evaluate the likelihood. This option is most useful if one has fixed
 values of alpha and a.wght and the goal is to maximize the likelihood
 over lambda.  }
@@ -103,9 +103,9 @@ over lambda.  }
 MLE.}
 \item{lowerBoundOmega}{Lower limit for omega in searching for
 MLE.}
-\item{maxit}{Maximum number of iterations (passed to optim function)}
-\item{nTasks}{If using Rmpi the number of slaves available.}
-\item{omega}{Value of the omega parameter to convert to  the a.wght
+\item{maxit}{Maximum number of iterations (passed to the optim function).}
+\item{nTasks}{If using Rmpi, the number of slaves available.}
+\item{omega}{Value of the omega parameter to convert to the a.wght
 format.  }
 \item{PARS}{ PAR[1]= log(lambda) and PAR[2]= .5*log(a.wght-4)
 (also referred to as \code{omega}).
@@ -113,7 +113,7 @@ For the LKRectangle
 geometry.}
  \item{par.grid}{ A list with components llambda, alpha, a.wght giving
 the different sets of parameters to evaluate. If M is the number of
-parameter setting to evaluate llambda is a vector length M and alpha
+parameter settings to evaluate, llambda is a vector of length M and alpha
 and a.wght are matrices with M rows and nlevel columns.  Thus, the kth
 trial has parameters
 
@@ -125,45 +125,45 @@ par.grid$a.wght[k,]
 
 Currently this function does not support passing
 a non-stationary spatial parameterization for alpha. The LKinfo object
-details the other parts of the covariance specification (e.g. number
+details the other parts of the covariance specification (e.g., number
 of levels, grid sizes) that do not change.  Note that par.grid assumes
-\emph{ln} lambda not lambda. See details below for some other features
-of the par.grid arguments.  }
-\item{factr}{Controls convergence for the BFGS-L method.
-( passed to optim).}
+\emph{ln} lambda, not lambda. See details below for some other features
+of the par.grid argument.  }
+\item{factr}{Controls convergence for the L-BFGS-B method.
+(Passed to optim.)}
 \item{pgtol}{Mysterious tolerance for gradient convergence in L-BFGS. This
 seems to influence the number of iterations the most.}
  
-\item{tol}{Tolerance on log likelihood use to determine convergence.}
+\item{tol}{Tolerance on log likelihood used to determine convergence.}
 
-\item{taskID}{If using Rmpi the slave id.}
+\item{taskID}{If using Rmpi, the slave id.}
 
-\item{verbose}{If TRUE prints out intermediate results.}
+\item{verbose}{If TRUE, prints out intermediate results.}
 \item{upperBoundOmega}{Upper limit for omega in searching for
 MLE.}
 \item{upperBoundLogLambda}{Upper limit for log lambda in searching for
 MLE.}
-\item{use.cholesky}{If not NULL then this object is used as the
-symbolic cholesky decomposition of the covariance matrix for computing
+\item{use.cholesky}{If not NULL, then this object is used as the
+symbolic Cholesky decomposition of the covariance matrix for computing
 the likelihood.}
 \item{U}{U matrix if an inverse problem model.}
 \item{x}{The spatial locations.}
 \item{X}{X matrix if an inverse problem model.}
 \item{y}{ The observations.  }
-\item{Z}{Matrix of additional covariates for fixe part of the model.}
-\item{\dots}{Any arguments to be passed to LKrig. E.g. \code{x},
+\item{Z}{Matrix of additional covariates for the fixed part of the model.}
+\item{\dots}{Any arguments to be passed to LKrig, e.g., \code{x},
        \code{y}, \code{Z} a covariate or \code{weights}.}  
        
        }
 \details{
 
-\strong{LKrigFindLambda:} Uses a simple one dimensional optimizer 
-\code{optimize}. To maximize the log likelihood for log lambda over the
+\strong{LKrigFindLambda:} Uses a simple one-dimensional optimizer 
+\code{optimize} to maximize the log likelihood for log lambda over the
 range: llambda.start + [-8,5]. This function is used to determine lambda in 
 \code{LatticeKrig}.
 
 \strong{LKrigFindLambdaAwght:} Uses a simple optimizer 
-\code{optim}. To maximize the log likelihood for  lambda  and  a.wght over the
+\code{optim} to maximize the log likelihood for lambda and a.wght over the
 range. 
 
 \strong{LKrig.MLE:} This is a simple wrapper function to accomplish
@@ -172,10 +172,10 @@ likelihood and/or to optimize the likelihood over the lambda
 parameters. The main point is that maximization over the lambda
 parameter (or equivalently for tau and sigma2) is the most important
 and should be done before considering variation of other parameters.  If
-lambda is specified then one has closed form expressions for tau,
+lambda is specified, then one has closed-form expressions for tau and
 sigma2 that can then be substituted back into the log full
-likelihood. This operation that is the default throughout LatticeKrig
-(and fields) can concentrate the likelihood on a reduced set
+likelihood. This operation, which is the default throughout LatticeKrig
+(and fields), can concentrate the likelihood on a reduced set
 of parameters. The further refinement when \code{lambda.profile==TRUE}
 is to maximize the concentrated likelihood over lambda and report
 this result. This will be a profile likelihood over the remaining
@@ -184,29 +184,29 @@ parameters of the covariance.
 The covariance/model parameters are alpha, a.wght, and log lambda and
 are separate matrix or vector components of the \code{par.grid}
 list. The cleanest version of this function would just require the
-\code{par.grid} list, however, to be easier to use there are several
+\code{par.grid} list; however, to be easier to use, there are several
 options to give partial information and let the function itself create
 the master parameter list. For example, just a search over lambda
 should be easy and not require creating \code{par.grid} outside the
-function. To follow this option one can just give an LKinfo
+function. To follow this option, one can just give an LKinfo
 object. The value for the lambda component in this object will be the
-starting value with the default starting value being lambda =1.0.
+starting value, with the default starting value being lambda =1.0.
 
 
-In the second example below most of the coding is getting the grid of
+In the second example below, most of the coding is getting the grid of
 parameters to search in the right form.  It is useful to normalize the
 alpha parameters to sum to one so that the marginal variance of the
-process is only parameterized by sigma2.  To make this easy to implement
+process is only parameterized by sigma2.  To make this easy to implement,
 there is the option to specify the alpha parameters in the form of a
 mixture model so that the components are positive and add to one (the
 gamma variable below). If a component \code{gamma} is passed as a
-component of \code{par.grid} then this is assumed to be in the mixture
+component of \code{par.grid}, then this is assumed to be in the mixture
 model form and the alpha weights are computed from this. Note that
 \code{gamma} will be a matrix with (nlevel - 1) columns while
 \code{alpha} has nlevel columns.
 
 
-For those readers that use \code{which.max} these functions are natural
+For those readers who use \code{which.max}, these functions are natural
 extensions and are handy for looking at interpolated surfaces of the
 likelihood function.
 
@@ -218,18 +218,18 @@ returns the index and the corresponding grid values.
 
 \strong{LKrig.make.par.grid:} This is usually used as an internal
 function that converts the list of parameters in par.grid and the
-LKinfo object into an more complex data structure used by
+LKinfo object into a more complex data structure used by
 LKrig.MLE. Its returned value is a "list of lists" to make the search
-over different parameters combinations simple. 
+over different parameter combinations simple. 
 
-\strong{omega2Awght, Awght2omega } Converts between the Awght parameter (the diagonal elements
+\strong{omega2Awght, Awght2Omega:} Converts between the Awght parameter (the diagonal elements
 of the SAR matrix) and the omega parameter that provides an unconstrained range for optimization. 
 The link is 
 
 \preformatted{Awght <- LKinfo$floorAwght + exp(omega) * (xDimension)}.
 
 Note that LKinfo
-supplied the lower bound on the Awght because this is geometry/problem specific. For the 2-d rectangle
+supplies the lower bound on Awght because this is geometry/problem specific. For the 2-d rectangle,
 this is 4. 
 
 }
@@ -264,27 +264,27 @@ might be filled in from the initial par.grid list passed and also from
 \item{LKinfo}{ LKinfo list that was either passed or
 created.}
 
-\item{index.MLE}{Index for case that has largest Likelihood value.}
+\item{index.MLE}{Index for the case that has the largest likelihood value.}
 
-\item{index.GCV}{Index for case that has largest GCV value.}
+\item{index.GCV}{Index for the case that has the largest GCV value.}
 
-\item{LKinfo.MLE}{LKinfo list at the parameters with largest profile
+\item{LKinfo.MLE}{LKinfo list at the parameters with the largest profile
 likelihood.}
 
-\item{lambda.MLE}{Value of lambda from grid with largest profile
+\item{lambda.MLE}{Value of lambda from the grid with the largest profile
 likelihood.}
 
 \item{call}{Calling sequence for this function.}
 
-\strong{which.max.matrix} Returns a 2 column matrix with row and column
+\strong{which.max.matrix} Returns a 2-column matrix with row and column
 index of maximum. 
 
-\strong{which.max.image} For an object in image format 
+\strong{which.max.image} For an object in image format, 
 returns components x,y,z giving the location and the maximum value
 for the image.
-Also included is the component ind that is  the row and column indices for the maximum in the image matrix. 
+Also included is the component ind that is the row and column indices for the maximum in the image matrix. 
 
-\strong{LKrig.make.par.grid} Returns a list with components, alpha,
+\strong{LKrig.make.par.grid} Returns a list with components alpha and
 a.wght. Each component is a list where each component of the list is a
 separate set of parameters. This more general format is useful for the
 non-stationary case when the parameters alpha might be a list of nlevel

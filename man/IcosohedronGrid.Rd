@@ -50,12 +50,12 @@ IcosahedronFaces(K)
 \details{
 Creates a nearly regular grid by taking the first
 level as the 12 points from a regular icosahedron. The subsequent levels generate a finer set
-of points by subdividing each triangular face into 4 new triangles. The three new mid points
+of points by subdividing each triangular face into 4 new triangles. The three new midpoints
 from the subdivision are added to the previous nodes to give the new level of resolution. The
-triangles tend to be roughly  equilateral and so the nodes will tend to be roughly equally
-space but there is some variation in distances among nearest neighbors. 
+triangles tend to be roughly equilateral, so the nodes will tend to be roughly equally
+spaced, but there is some variation in distances among nearest neighbors. 
 
-To depict the faces and nodes in a snazzy way use the \code{rgl} package and the following code 
+To depict the faces and nodes in a snazzy way, use the \code{rgl} package and the following code:
 \preformatted{
 library( rgl)
 # show level 3
@@ -79,16 +79,16 @@ Level<- 3
 %%  ~~ If necessary, more details than the description above ~~
 }
 \value{
-\strong{IcosahedronGrid} A list with \code{K} components each component is a three column matrix
+\strong{IcosahedronGrid} A list with \code{K} components; each component is a three-column matrix
 giving the direction cosines for each grid point. 
 
 \strong{IcosahedronFaces} A list with components:
 \describe{
 \item{MultiGrid}{The same list returned by IcosahedronGrid. }
-\item{Faces}{A list with \code{K-1} components. Each components are the faces at a given level
-represented as a three dimensional array (3X3XN with N the number of faces and a given level). The
-array indices are vertices of triangle, coordinates and faces within a resolution level.   e.g. to
-extract the 10th face (out of 80) for  the 2nd level: 
+\item{Faces}{A list with \code{K-1} components. Each component contains the faces at a given level
+represented as a three-dimensional array (3X3XN with N the number of faces at a given level). The
+array indices are the vertices of the triangle, the coordinates, and the faces within a resolution level. E.g., to
+extract the 10th face (out of 80) for the 2nd level: 
 \preformatted{
 look<- IcosahedronFaces(3)$Faces
 triangle <- (look[[2]])[,,10]
@@ -102,7 +102,7 @@ rowSums( triangle^2)
 }
 
 \code{triangle} will be the 10th face for the second level where
-the columns are the 3d
+the columns are the 3D
 coordinates of the direction cosines and the rows index the three
 vertices. 
 }

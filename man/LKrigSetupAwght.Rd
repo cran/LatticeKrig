@@ -29,12 +29,12 @@
 \alias{LKrigSetupAwght.LKRectangle}
 
 
-\title{Method to create a.wght component from the \code{LKinfo}
+\title{Method to create the a.wght component from the \code{LKinfo}
 	object.
 %%  ~~function to do ... ~~
 }
-\description{This method takes a vector or more complicated object and
-	based on the geometry creates a list with the a.wght information.
+\description{This method takes a vector or more complicated object and,
+	based on the geometry, creates a list with the a.wght information.
 %%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
 \usage{
@@ -59,26 +59,26 @@ LKrigSetupAwghtObject(object)
 \details{
 	The simplest function of this method is to convert the 
  	a.wght value into a list that has the length of the number of levels.
- 	If only a scalar a.wght value is supplied then the default method
+ 	If only a scalar a.wght value is supplied, then the default method
  	just repeats this for each level. 
  	
  	The function \code{LKrigSetupAwghtObject} uses the
- 	a.wghtObject component  in the LKinfo object to fill
+ 	a.wghtObject component in the LKinfo object to fill
  	in a.wght parameters for the different
  	levels. This is convenient because the lattice locations are different at
- 	each level. The parameters are filled in at level, \code{Level} according to 
+ 	each level. The parameters are filled in at level \code{Level} according to:
  	
  	\preformatted{
  	 latticeLocations<- make.surface.grid( 
  	                          object$latticeInfo$grid[[Level]])
  	 a.wght<- predict( object$a.wghtObject, latticeLocations )
  	}
- 	here the predict function is whatever is supplied according to the 
+ 	Here the predict function is whatever is supplied according to the 
  	class for a.wghtObject. Note that since the returned set of 
- 	parameters will be in the format used internally a.wght here will be
- 	a list with each component being a matrix. Number of rows are each to
+ 	parameters will be in the format used internally, a.wght here will be
+ 	a list with each component being a matrix. The number of rows is equal to
  	the number of lattice points (or basis functions) at that level. 
- 	This is easier implement that it may seem and see the examples in
+ 	This is easier to implement than it may seem; see the examples in
  	\link{nonstationaryModels}.
  	
  	The attribute
@@ -103,20 +103,20 @@ LKrigSetupAwghtObject(object)
 attr(,"fastNormalize")
 [1] FALSE
 }                   
- 	Currently the only geometry with fastNormalization being TRUE is for a
+ 	Currently, the only geometry with fastNormalization being TRUE is a
  	rectangular domain. 
  	
  	 For the LKRectangle geometry, however, more complicated
 	anisotropic and non-stationary a.wght specifications are possible. 
-	See \code{\link{LKrig}} for details. Also in the case that the
-    fastNormalization is TRUE for rectangles several more attributes are added 
-    to the  \code{a.wght} list 	that precompute some matrices of the SAR. 
+	See \code{\link{LKrig}} for details. Also, in the case that
+    fastNormalization is TRUE for rectangles, several more attributes are added 
+    to the \code{a.wght} list that precompute some matrices of the SAR. 
 	
 %%  ~~ If necessary, more details than the description above ~~
 }
 \value{
 	A list with \code{nlevel} components. The attribute \code{fastNormalize}
-	is added to this list. In the case that the geometry is LKRectangle several
+	is added to this list. In the case that the geometry is LKRectangle, several
 	more attributes are added indicating the type of covariance model and
 	possibly an eigen decomposition of the SAR matrix exploiting Kronecker
 	products.  
